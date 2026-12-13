@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191629">
+<title>Party Games · Юу тоглох вэ?</title>
+<meta name="description" content="Нэг утсаар найзуудтайгаа монголоор тоглоорой. Imposter эсвэл Намайг таа тоглоомоо сонгоод шууд эхэл.">
+<meta property="og:title" content="Party Games · Юу тоглох вэ?">
+<meta property="og:description" content="3–12 найз. Нэг утас. Бүртгэлгүй.">
+<style>
+:root{--ink:#191629;--white:#fff9eb;--lime:#d3fa70;--muted:#c7c2db;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(ellipse 65% 46% at 50% 0,#352c55,transparent),var(--ink);font:16px/1.4 system-ui,sans-serif;color:var(--white);min-height:100vh;min-height:100dvh;-webkit-user-select:none;user-select:none}
+body:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(#cbc0f523 1px,transparent 1.4px);background-size:23px 23px;mask-image:linear-gradient(black,transparent 60%)}
+.wrap{width:min(100% - 56px,1020px);margin:auto;padding:max(24px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom))}
+header,.brand,button,.launch,.actions,.meta,.meta span,.heading,footer,.sub{display:flex;align-items:center}
+header,footer,.heading{justify-content:space-between}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1.25px;gap:9px}
+button,a{touch-action:manipulation;color:inherit;cursor:pointer}
+button{font:inherit;background:none;border:0;padding:0}
+a{text-decoration:none}
+button,.launch{justify-content:center;gap:9px;font-weight:750;min-height:48px;min-width:44px;border-radius:15px}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#share{border:1px solid #ffffff45;background:#ffffff07;border-radius:30px;padding:0 19px;font-size:14px;min-height:44px}
+.intro{text-align:center;margin:clamp(32px,6vh,78px) 0 clamp(26px,4.7vh,52px)}
+h1,h2,p{margin:0}
+h1{font-weight:950;letter-spacing:-.055em;line-height:1.1;font-size:clamp(44px,5.2vw,74px);position:relative;display:inline-block}
+h1 svg{position:absolute;top:-.04em;right:-.52em;width:.55em;transform:rotate(10deg)}
+.sub{justify-content:center;gap:8px;color:var(--muted);margin-top:14px;font-weight:550}
+.sub i,.meta i{display:block;width:4px;height:4px;background:currentColor;border-radius:50%;opacity:.6}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+article{--bg:#ffad94;position:relative;isolation:isolate;overflow:hidden;border-radius:30px;background:var(--bg);color:var(--ink);box-shadow:0 6px #100e1d,0 14px 26px #100e1d44;transition:transform .22s}
+article+article{--bg:#d7c6ff}
+.banner{height:clamp(170px,21vw,224px);overflow:hidden;display:flex;justify-content:center}
+.poster{display:block;flex:none;width:auto;height:100%;overflow:visible}
+.body{padding:22px 26px 25px}
+h2{font-size:clamp(30px,3.2vw,41px);font-weight:950;line-height:1.16;letter-spacing:-.05em}
+.heading{gap:5px;flex-wrap:wrap}
+.meta{gap:10px;font-size:14px;font-weight:720;margin-bottom:10px}
+.meta span{gap:6px}
+.body p{margin:7px 0 22px;font-size:clamp(15px,1.45vw,18px);font-weight:520}
+.actions{gap:12px}
+.launch{flex:1;display:flex;align-items:center;min-height:53px;background:var(--ink);color:var(--white);font-size:17px}
+.launch:after{content:"";position:absolute;inset:0;z-index:1}
+.actions button{position:relative;z-index:2;padding:0 17px;border:1.5px solid #1a132a55;min-height:53px}
+.actions button:active{background:#ffffff44}
+.launch:focus-visible{outline-color:var(--ink)}
+@media(hover:hover){article:hover{transform:translateY(-4px)}.actions button:hover,#share:hover{background:#ffffff24}.launch:hover{background:#332a50}}
+footer{margin-top:32px;color:#bcb6d3;font-size:13px;justify-content:center;gap:8px}
+footer b{color:#e5def6;font-weight:750}
+dialog{color:var(--white);border:1px solid #574e78;background:#29243e;border-radius:28px;width:min(414px,92%);padding:24px;box-shadow:0 24px 80px #0008}
+dialog::backdrop{background:#0b0819bf;backdrop-filter:blur(6px)}
+dialog h2{font-size:29px}
+ol{padding:0;list-style:none;counter-reset:s}
+li{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+li:before{counter-increment:s;content:counter(s);display:grid;place-items:center;font-weight:850;background:var(--lime);border-radius:50%;color:var(--ink);width:27px;height:27px;flex:none}
+dialog p{color:var(--muted);margin:14px 0}
+dialog button{width:100%;margin-top:6px}
+dialog .launch{background:var(--lime);color:var(--ink)}
+dialog .launch:hover{background:#b2df47}
+dialog .launch:after{display:none}
+#status{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--lime);color:var(--ink);border-radius:15px;z-index:6;padding:14px 20px;font-weight:700;white-space:nowrap}
+#status:empty{display:none}
+@media(max-width:760px){
+.wrap{width:min(100% - 32px,480px);padding-top:max(14px,env(safe-area-inset-top))}
+.brand{font-size:21px;gap:6px}.brand svg{width:36px}
+#share{font-size:13px;padding:0 13px;gap:7px}
+.intro{margin:22px 0}.sub{font-size:14px;margin-top:8px}
+h1{font-size:clamp(32px,9.7vw,45px)}
+.games{grid-template-columns:1fr;gap:18px}article{border-radius:23px}
+.banner{height:clamp(104px,15.3dvh,150px)}
+.body{padding:13px 17px 16px}
+.meta{margin-bottom:5px;font-size:13px;gap:8px}
+.body p{margin:4px 0 13px;font-size:14px;line-height:1.35}
+h2{font-size:28px}.actions{gap:9px}.actions button,.launch{min-height:45px;font-size:15px;border-radius:13px}
+footer{margin-top:24px;font-size:12px}
+}
+@media(max-width:760px) and (max-height:740px){
+.intro{margin:11px 0 17px}.banner{height:clamp(80px,14dvh,104px)}.body{padding:10px 14px 12px}.body p{margin:3px 0 9px}.meta{margin-bottom:3px}.games{gap:15px}h2{font-size:25px}
+}
+@media(max-width:355px){.wrap{width:calc(100% - 22px)}.brand{font-size:18px}#share{padding:0 9px}.actions button{padding:0 12px}.body p{font-size:13px}.meta{font-size:12px}.sub{font-size:13px}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+
+@media(max-height:610px) and (max-width:760px){.intro{margin:5px 0 11px}.sub{margin-top:4px}.wrap{padding-top:max(5px,env(safe-area-inset-top))}.banner{height:68px}.body{padding:8px 12px 10px}.meta{margin-bottom:0}.games{gap:12px}.body p{margin:2px 0 6px}.actions button,.launch{min-height:44px}h1{font-size:30px}}
+@media(min-width:761px) and (max-width:980px){.body{padding:15px}.games{gap:16px}.actions button{padding:0 12px}.body p{min-height:42px}}
+@media(min-width:761px){article{display:flex;flex-direction:column}.body{flex:1;display:flex;flex-direction:column}.actions{margin-top:auto}}
+</style></head>
+<body>
+<div class="wrap"><header><div class="brand"><svg aria-hidden="true" viewBox="0 0 56 52" width="44" height="42" fill="none"><g transform="rotate(-9 28 26)"><path fill="#d3fa70" d="M4 20Q4 4 21 4H36Q52 4 52 20v6q0 15-16 15H24L11 49l2-10Q4 35 4 26Z"/><path stroke="#181326" stroke-linecap="round" stroke-width="4.4" d="M20 16v4m15-4v4M19 27q9 10 18-1"/></g><path fill="#ff9c74" stroke="#181326" stroke-width="1.5" d="M46 0q1 10 10 11-9 1-10 11-1-10-10-11Q45 10 46 0Z"/></svg>Party Games</div><button id="share"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11l8-5M8 13l8 5M8 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M22 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg>Хуваалцах</button></header>
+<main><div class="intro">
+<h1>Юу тоглох вэ?<svg aria-hidden="true" viewBox="0 0 42 42"><path d="m6 18 6-14m4 20L32 9M21 34l16-3" stroke="#d3fa70" stroke-width="5" fill="none" stroke-linecap="round"/></svg></h1>
+<p class="sub"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"/></svg>Нэг утас<i></i>Монгол хэлээр<i></i>Үнэгүй</p>
+</div>
+<div class="games"><article>
+<div class="banner"><svg aria-hidden="true" class="poster" viewBox="0 0 480 222" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="red" cx=".46" cy=".63" r=".68"><stop stop-color="#fc6249"/><stop offset="1" stop-color="#b32645"/></radialGradient><pattern id="dot" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#571435" opacity=".32"/></pattern></defs>
+<path fill="url(#red)" d="M-400-80h1280v320H-400z"/><path d="M35-30 215 222H-280L-122-30m561 0L280 222h460L600-30" fill="#ff9362" opacity=".37"/>
+<path d="M-280 70 133 222H-280m1080-180L365 222h435" fill="url(#dot)"/>
+<g fill="#40152c"><path d="M-88 222V126q0-58 56-58t57 58v96m358 0v-82q0-61 62-61t63 61v82"/></g>
+<g fill="#8f203b" stroke="#671636" stroke-width="4"><path d="M17 222v-52q0-67 70-67t72 67v52"/><path d="M323 222v-44q0-65 62-65t65 65v44"/></g>
+<g fill="#ffc1a1"><ellipse cx="94" cy="147" rx="6" ry="13"/><ellipse cx="114" cy="146" rx="6" ry="13"/><ellipse cx="369" cy="151" rx="6" ry="13"/><ellipse cx="388" cy="153" rx="6" ry="13"/></g>
+<g transform="rotate(-6 238 145)" stroke="#211326" stroke-width="5" stroke-linejoin="round">
+<path fill="#24162c" d="M120 245q5-46 60-60L164 94q-4-65 75-65t75 72l-14 82q61 12 66 72Z"/>
+<path d="m208 229-49-24 17-8-39-37 98 39 69-39 11 37-14 3 24 37" fill="#69224a"/>
+<path d="M170 80l16-53q2-12 19-8l36 8 33-8q16-3 21 11l17 58Z" fill="#382038"/>
+<path d="M181 52q62 12 123 0l8 33H169Z" fill="#ff795f"/>
+<path d="M150 75q83 13 178 1l27 17q-104 23-231 0Z" fill="#482343"/>
+<path d="m191 36-6 15m9-18 8-2" stroke="#80435b" stroke-linecap="round"/>
+<path d="M200 114l34 14q-22 22-34-14" fill="#fff2bc" stroke="none"/>
+<circle cx="276" cy="137" r="46" fill="#ffbb72"/><circle cx="276" cy="137" r="35" fill="#ffdfac"/>
+<circle cx="270" cy="137" r="18" fill="#26162e"/><circle cx="275" cy="131" r="6" fill="#fff" stroke="none"/>
+<path d="M287 110q11 4 14 15" stroke="#fff" stroke-linecap="round" fill="none"/>
+<path d="m303 173 37 63" stroke-width="22"/><path d="m303 173 37 63" stroke-width="12" stroke="#ffb86e"/>
+<ellipse cx="320" cy="205" rx="22" ry="18" fill="#301a35"/></g>
+<g fill="#ffecab"><g transform="translate(91 81) scale(.7)"><path d="M0-21Q2-3 18 0 3 2 0 21-2 3-18 0-3-2 0-21"/></g><g transform="translate(418 48) scale(.63)"><path d="M0-21Q2-3 18 0 3 2 0 21-2 3-18 0-3-2 0-21"/></g></g>
+<g transform="translate(362 49) rotate(15)" fill="none" stroke="#fff2c5" stroke-width="9" stroke-linecap="round"><path d="M-13-9q1-16 17-14t10 20Q11 3 3 6t-3 7M0 28v1"/></g>
+<path d="m111 36 11 14m8-26 3 19M94 54l15 6" stroke="#ffd89a" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div class="body">
+<div class="meta"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-1a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v1M11 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3 3 0 1 1 0 6m1 4q5 0 5 6"/></svg>3–12 хүн</span><i></i><span>Утсаа дамжуулна</span></div>
+<h2>Imposter</h2><p>Хэн нууц үгийг мэдэхгүй байна вэ?</p>
+<div class="actions"><a class="launch" href="./" aria-label="Imposter тоглох"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M3 3q0-3 3-1.5l10 6q2.7 1.5 0 3l-10 6Q3 18 3 15Z"/></svg>Тоглох</a>
+<button data-game="0" aria-label="Imposter тоглоомын дүрэм"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Дүрэм</button></div>
+</div></article>
+<article>
+<div class="banner"><svg aria-hidden="true" class="poster" viewBox="0 0 480 222">
+<defs><radialGradient id="lil"><stop stop-color="#dbc3ff"/><stop offset="1" stop-color="#9b78ef"/></radialGradient><pattern id="spots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#7444bb"/></pattern></defs>
+<path d="M-400-80H880V260H-400z" fill="url(#lil)"/>
+<g fill="#c5a8ff"><path d="M-40-40 170 188-370 20V-40zm260 215L298-40H180zm112-22L505-60h224L332 154M-230 233v-98l422 88m248-18 280-96v121H380Z"/></g>
+<path d="M-60 25 148 220H-80m395 0L569 54v175" fill="url(#spots)" opacity=".54"/>
+<g fill="#fff2c9"><g transform="translate(62 108) rotate(8)"><path d="M0-21Q2-3 18 0 3 2 0 21-2 3-18 0-3-2 0-21"/></g><g transform="translate(274 72) scale(.65)"><path d="M0-21Q2-3 18 0 3 2 0 21-2 3-18 0-3-2 0-21"/></g><g transform="translate(436 126) scale(.7)"><path d="M0-21Q2-3 18 0 3 2 0 21-2 3-18 0-3-2 0-21"/></g></g>
+<g stroke="#251936" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(177 148) rotate(-13)"><path d="M-4-109 21-78 55-94 54-54 100-47 76-15 112 10 74 29 85 71 45 63 29 107 0 78-37 107-44 62-87 70-77 27-113 4-80-18-104-55-61-57-60-95-24-76Z" fill="#d5f963"/>
+<g fill="#241930" stroke="none"><ellipse cx="-22" cy="-14" rx="10" ry="20"/><ellipse cx="22" cy="-14" rx="10" ry="20"/><ellipse cx="-48" cy="11" rx="12" ry="6" fill="#b2dc47"/><ellipse cx="48" cy="11" rx="12" ry="6" fill="#b2dc47"/></g>
+<path d="M-25 18q25 32 50-1" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+<g transform="translate(331 163) rotate(12)"><path d="M-86 68V-1a86 86 0 1 1 172 0v71Q86 95 42 95H-44Q-86 95-86 68Z" fill="#ff9773"/>
+<g fill="#fff8df" stroke="none"><ellipse cx="-30" cy="-17" rx="24" ry="32"/><ellipse cx="14" cy="-16" rx="24" ry="32"/></g>
+<g fill="#221830" stroke="none"><ellipse cx="-39" cy="-13" rx="11" ry="17"/><ellipse cx="4" cy="-12" rx="11" ry="17"/></g>
+<path d="M-20 33q13-12 28-4" stroke-width="8" stroke-linecap="round" fill="none"/></g></g>
+<g transform="translate(357 43) rotate(11)"><path d="M-33 0a33 29 0 1 1 27 29l-17 9 3-16Q-33 15-33 0" fill="#fff5d4" stroke="#21162d" stroke-width="4"/><path d="M-9-9q0-12 13-9 10 2 5 12L0 2v2M0 15v.1" stroke="#21162d" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+<path d="M93 42 79 29m31 4-4-19m-24 48-22-6" stroke="#fff6d4" stroke-width="6" stroke-linecap="round"/><g transform="translate(232 36) rotate(13)" stroke="#392457" stroke-width="9" stroke-linecap="round"><path d="M0-19V1m0 15v1"/></g></svg></div>
+<div class="body">
+<div class="meta"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20v-1a5 5 0 0 0-5-5H6a5 5 0 0 0-5 5v1M11 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M16 4a3 3 0 1 1 0 6m1 4q5 0 5 6"/></svg>4–8 хүн</span><i></i><span>Зэрэг хариулна</span></div>
+<h2>Намайг таа</h2><p>Найз чинь гурваас алийг нь сонгох бол?</p>
+<div class="actions"><a class="launch" href="namaig-taa.html" aria-label="Намайг таа тоглох"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M3 3q0-3 3-1.5l10 6q2.7 1.5 0 3l-10 6Q3 18 3 15Z"/></svg>Тоглох</a>
+<button data-game="1" aria-label="Намайг таа тоглоомын дүрэм"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Дүрэм</button></div>
+</div></article></div>
+</main>
+<footer>Created by <b>Tuugy</b></footer>
+</div>
+<dialog id="sheet" aria-labelledby="title"></dialog><div id="status" role="status"></div>
+<script>
+const rules=[
+ ['Нэрээ бичих эсвэл дугаараар тоглоно. Imposter-ын тоо, сэжүүрээ тохируулаад ангиллаа сонгоно.',
+ 'Утсаа ээлжлэн авч, дэлгэцийг дарж барина. Бусад нь нууц үгийг харна. Imposter зөвхөн дүрээ, сэжүүр асаалттай бол сэжүүрээ харна.',
+ 'Үгээ хэлэлгүй, ээлжээр нэг санаа хэлнэ. Imposter бусдад мэдэгдэхгүйгээр ярианд оролцоно.',
+ 'Гурав тоолоод сэжигтнээ зэрэг заана. Тэнцвэл тайлбар сонсоод дахин заана. Бүх Imposter-ыг олбол баг хожно.'],
+ ['Хүний тоогоо сонгоно. Эхний картыг уншсан хүн өөрийн хариуг дотроо сонгоно.',
+ 'Бусад нь тэр найзыгаа алийг сонгохыг таана. Гурав тоолоод 1, 2 эсвэл 3 хуруугаа зэрэг харуулна.',
+ 'Ээлжийн хүний хариутай таарвал зөв таалаа! Хүсвэл «Яриа задлах» дээр дарж асуулт нээнэ.',
+ 'Цагийн зүүний дагуу ээлжилнэ. Хүн бүр нэг удаа хариулаад үе дуусна. Оноо бичихгүй.']
+];
+const sheet=document.getElementById('sheet'),statusBox=document.getElementById('status');
+function show(markup){
+ sheet.innerHTML=markup+'<button id="close">Хаах</button>';
+ document.getElementById('close').onclick=()=>sheet.close();
+ sheet.showModal();
+}
+document.querySelectorAll('[data-game]').forEach(button=>button.onclick=()=>{
+ const card=button.closest('article');
+ show('<h2 id="title">'+card.querySelector('h2').textContent+'</h2><p>'+Array.from(card.querySelectorAll('.meta span'),e=>e.textContent).join(' · ')+'</p><ol>'+rules[button.dataset.game].map(r=>'<li>'+r+'</li>').join('')+'</ol><a class="launch" href="'+card.querySelector('a').getAttribute('href')+'">Тоглох</a>');
+});
+let timer;
+document.getElementById('share').onclick=async()=>{
+ const url=new URL('games.html',location.href).href;
+ if(navigator.share){
+  try{await navigator.share({title:'Party Games',url});return}
+  catch(e){if(e.name==='AbortError')return}
+ }
+ try{await navigator.clipboard.writeText(url);clearTimeout(timer);statusBox.textContent='Холбоосыг хууллаа';timer=setTimeout(()=>statusBox.textContent='',2600)}
+ catch{
+  show('<h2 id="title">Холбоос</h2><p>Холбоосыг дарж бариад хуулаарай.</p><a id="sharelink" style="display:block;overflow-wrap:anywhere;color:var(--lime)"></a>');
+  const a=document.getElementById('sharelink');a.href=url;a.textContent=url;
+ }
+};
+</script>
+</body></html>

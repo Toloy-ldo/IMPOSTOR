@@ -54,6 +54,8 @@ h1[tabindex],h2[tabindex]{outline:0}
 @media(min-height:760px){#root:has(.inplay) .turn{margin-top:auto}#root:has(.inplay) .card{margin-top:7px}#root:has(.inplay) .opt{padding-block:14px}#root:has(.inplay) .opt:last-child{padding-bottom:0}}
 @media(max-height:600px) and (orientation:portrait){#root:has(.inplay){gap:5px;padding:5px 12px max(8px,env(safe-area-inset-bottom))}.turn small{font-size:12px}.turn strong{font-size:19px}.card h2{font-size:19px;line-height:1.18;text-wrap:pretty}.card{border-radius:19px;padding:12px}.opt{font-size:14px;padding:6px 0;gap:8px}.num{width:28px}.inplay .cta{min-height:44px}.progress{margin-block:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.pg-home{display:inline-flex;align-items:center;gap:6px;font:900 18px/1.1 system-ui,sans-serif;letter-spacing:-.8px;color:#fff9eb;text-decoration:none;min-height:44px;align-self:flex-start}.pg-home svg+svg{width:33px;height:32px}.pg-other{display:flex;align-items:center;justify-content:center;font:650 15px/1.3 system-ui,sans-serif;min-height:44px;text-decoration:none;color:#dfd2ff;gap:8px}.pg-other:hover,.pg-home:hover{text-decoration:underline}
+#root:has(.finish) .foot{gap:2px}
 </style></head><body>
 <main id="root"></main>
 <dialog id="modal" aria-labelledby="dlgtitle"></dialog>
@@ -126,7 +128,7 @@ const face='<path fill="#d5fa70" d="M0-57 15-39 34-51 35-30 58-28 45-9 62 5 41 1
 const badge='<svg viewBox="-63 -61 126 122" aria-hidden="true">'+face+'</svg>';
 const art='<svg class="hero" viewBox="0 0 340 168" aria-hidden="true"><g fill="#c1acff"><g transform="translate(33 47) scale(.65)">'+spark+'</g><g transform="translate(294 132) scale(.65)">'+spark+'</g><circle cx="309" cy="60" r="4"/><circle cx="48" cy="131" r="3"/></g><g transform="translate(112 89) rotate(-13) scale(1.28)">'+face+'</g><g transform="translate(226 95) rotate(12)"><path fill="#ff9475" stroke="#2c2147" stroke-width="5" d="M-56 17V-7a56 56 0 0 1 112 0v24Q56 49 24 49H-24Q-56 49-56 17Z"/><g fill="#fffbe9"><ellipse cx="-19" cy="-11" rx="15" ry="21"/><ellipse cx="10" cy="-11" rx="15" ry="21"/></g><g fill="#211832"><ellipse cx="-25" cy="-9" rx="7" ry="11"/><ellipse cx="4" cy="-9" rx="7" ry="11"/></g><path d="M-12 21q10-8 19-2" fill="none" stroke="#211832" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(272 27) rotate(12)"><path d="M-26 0a26 24 0 1 1 21 24l-15 8 3-14Q-26 11-26 0" fill="#c1acff"/><path d="M-7-7q2-10 12-6 8 4 1 11L0 3v2M0 13v.2" fill="none" stroke="#211832" stroke-width="5" stroke-linecap="round"/></g></svg>';
 const help='<button class="icon" id="help" aria-label="Дүрэм">'+icon('help')+'</button>';
-const header='<header><div class="brand">'+badge+' PARTY GAMES</div>'+help+'</header>';
+const header='<header><a class="pg-home" href="games.html" aria-label="Party Games · Тоглоомууд руу буцах"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg aria-hidden="true" viewBox="0 0 56 52" width="44" height="42" fill="none"><g transform="rotate(-9 28 26)"><path fill="#d3fa70" d="M4 20Q4 4 21 4H36Q52 4 52 20v6q0 15-16 15H24L11 49l2-10Q4 35 4 26Z"/><path stroke="#181326" stroke-linecap="round" stroke-width="4.4" d="M20 16v4m15-4v4M19 27q9 10 18-1"/></g><path fill="#ff9c74" stroke="#181326" stroke-width="1.5" d="M46 0q1 10 10 11-9 1-10 11-1-10-10-11Q45 10 46 0Z"/></svg><span>Party Games</span></a>'+help+'</header>';
 const notes='<ol class="notes"><li><b>1</b>Ээлжийн хүн өөрийн хариуг бодно.</li><li><b>2</b>Бусад нь тэр хүний сонголтыг таана.</li><li><b>3</b>Гурав тоолоод 1, 2 эсвэл 3 хуруугаа зэрэг харуулна.</li></ol>';
 let n=4,round=1,turn=0,passed=[],chosen,opts,clock=null,used=[],recent=[],prevTopic='',lastTap=0;
 const key='party.namaig.cards.1';
@@ -207,7 +209,7 @@ function countdown(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCount()});
 function finish(){
  const done=n-passed.length;
- display(header+'<section class="finish center">'+art+'<div class="tag">'+round+'-р үе · '+done+' / '+n+' хүн хариуллаа</div><h1>'+(done?'Тойрог дууслаа!':'Бүгд өнжлөө')+'</h1><p>'+(done?'Хэний хариу хамгийн санаанд оромгүй байсан бэ?':'Дараагийн үед өөр картууд гарна.')+'</p></section><div class="foot"><button class="cta" id="again">Дахиад нэг үе '+icon('arrow')+'</button><button id="home">Эхлэл рүү буцах</button></div>');
+ display(header+'<section class="finish center">'+art+'<div class="tag">'+round+'-р үе · '+done+' / '+n+' хүн хариуллаа</div><h1>'+(done?'Тойрог дууслаа!':'Бүгд өнжлөө')+'</h1><p>'+(done?'Хэний хариу хамгийн санаанд оромгүй байсан бэ?':'Дараагийн үед өөр картууд гарна.')+'</p></section><div class="foot"><button class="cta" id="again">Дахиад нэг үе '+icon('arrow')+'</button><button id="home">Тохиргоо руу буцах</button><a class="pg-other" href="games.html">Бусад тоглоом →</a></div>');
  $('again').onclick=()=>begin(round+1);$('home').onclick=home;
 }
 home();

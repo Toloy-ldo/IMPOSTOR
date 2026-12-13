@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Imposter</title>
+<title>Imposter · Party Games</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -160,6 +160,21 @@ a{color:var(--mute);font-size:13px}
 #app .turn .who b{overflow-wrap:anywhere}
 @media(max-height:680px){#app:has(.chat),#app:has(.vote-list){gap:10px;padding-block:14px}.chat .spark{margin-top:6px}.spark button{margin-top:6px}.vote,.vote[aria-pressed=true]{min-height:46px}.vote-list{gap:6px}}
 @media(prefers-reduced-motion:reduce){#app *,#app>*{animation:none!important;transition:none!important}}
+.pg-home{display:inline-flex;align-items:center;gap:6px;font:900 18px/1.1 system-ui,sans-serif;letter-spacing:-.8px;color:#fff9eb;text-decoration:none;min-height:44px;align-self:flex-start}.pg-home svg+svg{width:33px;height:32px}.pg-other{display:flex;align-items:center;justify-content:center;font:650 15px/1.3 system-ui,sans-serif;min-height:44px;text-decoration:none;color:#dfd2ff;gap:8px}.pg-other:hover,.pg-home:hover{text-decoration:underline}
+.pg-other{color:#ffbda8}
+#app:has(.logo){gap:12px;padding-top:max(8px,env(safe-area-inset-top))}
+#app:has(.logo) .logo{margin:0 auto 10px;flex-direction:row;gap:10px}
+#app:has(.logo) .logo svg{width:62px;height:62px}
+#app:has(.logo) .logo b{font-size:24px;background:#ff806e;color:#211323}
+#app:has(.logo) .grow{min-height:0}
+.by{color:#bc9da4}
+#app:has(.verdict) .replay .quiet{padding:0}
+#app:has(.verdict) .replay{gap:1px}
+@media(max-height:740px){#app:has(.logo){gap:7px;padding-bottom:12px}#app:has(.logo) .row{padding:8px 0}#app:has(.logo) .logo svg{width:47px;height:47px}#app:has(.logo) .logo b{font-size:20px}#app:has(.logo) .logo{margin-bottom:5px}}
+@media(max-height:610px){#app:has(.logo) .nrow{margin-bottom:6px}#app:has(.logo){gap:5px}#app:has(.logo) .row{padding:5px 0}}
+.btn:not(:disabled){background:linear-gradient(125deg,#ff9881,#ff6d64);color:#221627}
+.stepper button,.ib{min-width:44px;min-height:44px}
+input.name::placeholder{color:#bea7b0;opacity:1}
 </style>
 </head>
 <body>
@@ -645,7 +660,7 @@ function label(j){
   return S.names.filter(n=>n.toLowerCase()===name.toLowerCase()).length>1 ? name+' · '+(j+1) : name;
 }
 const by = '<p class="by">Created by Tuugy</p>';
-const logo = `<div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28" fill="#1a0f10" stroke="#e5352b" stroke-width="7"/><path d="M62 62l24 24" stroke="#0a0a0c" stroke-width="13" stroke-linecap="round"/><path d="M62 62l24 24" stroke="#e5352b" stroke-width="5" stroke-linecap="round"/><path d="M28 30a20 20 0 0 1 14-9" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/><text x="42" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#e5352b" font-family="Manrope,sans-serif">?</text></svg><b>IMPOSTER</b></div>`;
+const logo = `<a class="pg-home" href="games.html" aria-label="Party Games · Тоглоомууд руу буцах"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg aria-hidden="true" viewBox="0 0 56 52" width="44" height="42" fill="none"><g transform="rotate(-9 28 26)"><path fill="#d3fa70" d="M4 20Q4 4 21 4H36Q52 4 52 20v6q0 15-16 15H24L11 49l2-10Q4 35 4 26Z"/><path stroke="#181326" stroke-linecap="round" stroke-width="4.4" d="M20 16v4m15-4v4M19 27q9 10 18-1"/></g><path fill="#ff9c74" stroke="#181326" stroke-width="1.5" d="M46 0q1 10 10 11-9 1-10 11-1-10-10-11Q45 10 46 0Z"/></svg><span>Party Games</span></a><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28" fill="#1a0f10" stroke="#e5352b" stroke-width="7"/><path d="M62 62l24 24" stroke="#0a0a0c" stroke-width="13" stroke-linecap="round"/><path d="M62 62l24 24" stroke="#e5352b" stroke-width="5" stroke-linecap="round"/><path d="M28 30a20 20 0 0 1 14-9" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/><text x="42" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#e5352b" font-family="Manrope,sans-serif">?</text></svg><b>IMPOSTER</b></div>`;
 
 function home(){
   S.round=1;
@@ -916,7 +931,7 @@ function renderFinish(){
     ${S.hint?`<p>Сэжүүр · ${esc(S.hintTxt)}</p>`:''}</div>
     ${S.cat.id==='famous'?`<a rel="noreferrer" target="_blank" href="${esc(portraits[S.word][1])}">Зургийн эх сурвалж</a>`:''}</div>
     <div class="replay"><p class="counter">Дараагийн үе · ${esc(label(0))} эхэлж харна</p><button class="btn" id="again">Дахиад нэг үе</button>
-    <button class="quiet" id="change">Ангилал солих</button></div>${by}`;
+    <button class="quiet" id="change">Ангилал солих</button><a class="pg-other" href="games.html">Бусад тоглоом →</a></div>${by}`;
   wire(home);$('#hm').onclick=home;
   $('#again').onclick=()=>{S.round++;start()};
   $('#change').onclick=()=>{S.round++;cats()};
