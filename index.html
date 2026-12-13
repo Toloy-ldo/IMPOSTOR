@@ -52,13 +52,6 @@ input.name:focus{border-color:var(--accent);outline:0}
 .dots{display:flex;gap:6px;justify-content:center;margin-top:8px}
 .dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
 .dots i.d{background:var(--accent)}
-.stage{position:relative;flex:1;border-radius:20px;overflow:hidden;background:var(--panel);border:1px solid var(--line);min-height:300px}
-.secret{position:absolute;left:0;right:0;bottom:0;height:40%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;gap:4px}
-.secret b{font-size:34px;font-weight:800;word-break:break-word}
-.secret.bad b{color:var(--bad)}
-.secret small{color:var(--mute)}
-.lid{position:absolute;left:0;right:0;bottom:0;height:40%;background:#252934;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mute);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;transition:transform .35s cubic-bezier(.3,1.3,.5,1);cursor:grab}
-.lid.open{transform:translateY(100%)}
 .pad{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px}
 .big{font-size:44px;font-weight:800;letter-spacing:-.02em;word-break:break-word;animation:pop .5s both}
 .bad{color:var(--bad)}
@@ -82,7 +75,7 @@ input.name:focus{border-color:var(--accent);outline:0}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(135deg,rgba(169,188,255,.05),transparent 36%,rgba(229,53,43,.045));z-index:-1}
 #app{max-width:480px;padding-top:32px}.btn{box-shadow:0 10px 22px rgba(0,0,0,.18)}.btn:not(:disabled):hover{transform:translateY(-1px)}
 .cat{position:relative;min-height:98px}.cat:not(:disabled):hover{border-color:#596a99;transform:translateY(-2px)}.cat[aria-pressed=true]::after{content:"✓";position:absolute;right:12px;top:10px;color:var(--accent);font-weight:800;font-size:18px}
-.stage{box-shadow:inset 0 -40px 70px rgba(0,0,0,.16),0 14px 34px rgba(0,0,0,.15)}.lid{font-weight:600;letter-spacing:.01em}.who b{margin-top:3px}.notice{box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.turn #next:not(:disabled){transform:translateX(-50%)!important}
 @media (max-width:360px){#app{padding-left:14px;padding-right:14px}.vote-list{grid-template-columns:1fr}.cats{gap:8px}.cat{padding:14px 12px}}
 /* Joyful red refresh */
 body::before{background:radial-gradient(circle at 16% 18%,rgba(255,111,98,.20) 0 2px,transparent 3px),radial-gradient(circle at 84% 32%,rgba(255,190,104,.18) 0 3px,transparent 4px),linear-gradient(135deg,rgba(255,98,89,.10),transparent 42%,rgba(255,179,107,.08))}
@@ -95,81 +88,255 @@ html,body{min-height:100dvh;overscroll-behavior:none}body{min-height:100dvh;touc
 #app{min-height:100dvh;padding-top:max(22px,env(safe-area-inset-top));padding-bottom:max(22px,env(safe-area-inset-bottom))}
 .vote{position:relative;min-height:74px;transition:transform .15s,border-color .15s,background .15s}.vote[aria-pressed=true]{border-color:var(--accent);background:linear-gradient(135deg,#542127,#321a20);padding-right:86px}.vote[aria-pressed=true]::after{content:"✓ Сонгосон";position:absolute;right:10px;bottom:9px;color:#ffb9ae;font-size:11px;font-weight:800}.vote:disabled:not([aria-pressed=true]){opacity:.42}
 .exit-layer{position:fixed;inset:0;z-index:20;display:grid;place-items:end center;padding:20px max(18px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:rgba(12,5,7,.66);backdrop-filter:blur(9px);animation:fade .18s ease-out}.exit-card{width:min(100%,440px);background:linear-gradient(160deg,#382027,#24161b);border:1px solid #704047;border-radius:24px;padding:22px;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:sheet .24s cubic-bezier(.2,.9,.2,1)}.exit-card h2{font-size:24px}.exit-card p{color:var(--mute);margin:7px 0 20px}.exit-actions{display:grid;gap:10px}.exit-actions .ghost{background:#2b1a20}.danger{background:transparent;border:1px solid #8b4547;color:#ffb7af;border-radius:14px;padding:15px;font:inherit;font-weight:800}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes sheet{from{transform:translateY(22px);opacity:0}to{transform:none;opacity:1}}
-@media (max-width:600px){#app{width:100%;max-width:none;padding-left:20px;padding-right:20px;gap:18px}.bar{position:sticky;top:0;z-index:4;padding:3px 0;background:linear-gradient(var(--bg),rgba(24,15,18,.82),transparent)}.btn{min-height:58px}.stage{min-height:clamp(300px,48dvh,480px)}.who b{font-size:clamp(32px,9vw,42px)}}
+@media (max-width:600px){#app{width:100%;max-width:none;padding-left:20px;padding-right:20px;gap:18px}.bar{position:sticky;top:0;z-index:4;padding:3px 0;background:linear-gradient(var(--bg),rgba(24,15,18,.82),transparent)}.btn{min-height:58px}.who b{font-size:clamp(32px,9vw,42px)}}
+
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input.name:focus{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#app>.turn{position:fixed;inset:0;height:100vh;height:100dvh;overflow:hidden;touch-action:none;animation:none;isolation:isolate}
+.turn .bar,.turn .who,.turn #next{position:absolute;z-index:3;left:50%;transform:translateX(-50%);width:min(440px,90vw);margin:0}
+.turn .bar{top:max(12px,env(safe-area-inset-top));background:none}
+.turn .who{top:26%;transform:translate(-50%,-50%)}
+.turn .who b{font-size:clamp(24px,min(9vw,6dvh),44px);line-height:1.2}
+.turn #next{bottom:max(20px,env(safe-area-inset-bottom));pointer-events:auto}
+.turn #next:disabled{pointer-events:none}
+.curtain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#56232b,transparent 60%),#1d1115;border-bottom:1px solid #a54d4a;z-index:1;display:flex;align-items:center;justify-content:center}
+.curtain div{text-align:center;padding:0 12px;color:#ffccc4;font-size:clamp(14px,2.4dvh,19px);font-weight:800}
+.curtain span{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.curtain div:before{content:"";display:block;margin:0 auto 14px;height:30px;width:30px;border-radius:50%;background:#ff7366;border:6px solid #522327;box-shadow:0 0 0 2px #ffa492,0 0 0 8px #ff75641c}
+.opened .curtain{transform:translateY(-40%);transition:transform .23s ease-out}
+.opened .curtain div,.opened #next{visibility:hidden}
+.answer{position:absolute;inset:60% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:8px 12px max(10px,env(safe-area-inset-bottom));background:#130d10;text-align:center;visibility:hidden}
+.opened .answer{visibility:visible}
+.answer b{font-size:clamp(20px,min(8vw,5dvh),42px);line-height:1.15}
+.answer small{color:#efbcb4;font-size:clamp(14px,2.4dvh,19px)}
+.face{height:min(21dvh,160px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #ffad90;pointer-events:none}
+details{color:#ffd2c9}summary{cursor:pointer;padding:8px 0}
+details label{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+details input{accent-color:var(--accent);width:20px;height:20px}
+a{color:var(--mute);font-size:13px}
+@media(max-height:500px){.turn .who{width:60%;top:21%}.curtain div:before{display:none}.answer{flex-direction:row;gap:14px}.answer small{max-width:45%}.turn #next{min-height:42px;padding:10px;bottom:10px}}
+
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script>
-// ============ ҮГИЙН САН (энд засна) ============
-// Формат: 'Үг|Imposter-т өгөх сэжүүр'. Сэжүүргүй бол зөвхөн 'Үг' гэж бичиж болно.
-// Үг нэмэх: тухайн ангиллын жагсаалтын төгсгөлд таслалаар тусгаарлаад нэмнэ.
-// Монгол алдартан: 60%+ тоглогч мэддэг хүмүүсийг л нэм.
-// Элирэлт: үгээ words дотор нэмээд soon:false болговол нээгдэнэ.
-const CATS = [
- {id:'animal', name:'Амьтан', soon:false, words:[
-  'Нохой|яс','Муур|Шөнө тоглодог','Тэмээ|Говь','Морь|Хурдан','Хонь|Хавирга','Үнэг|Наруто','Чоно|Монгол үндэс','Бар|Сахал','Ямаа|Сатан','Нугас|Усанд сэлдэг','Хулгана|Жижигхэн','Шар шувуу|Шөнийн','Арслан|Омогтой','Ирвэс|Хурдан','Заан|Ухаантай','Оцон шувуу|Хүйтэнд амьдардаг','Хирс|хамар','Могой|Хортой','Гахай|Шавар','Үхэр|Манж','Шоргоолж|Эгнэж явдаг','Шумуул|Шөнө чихэнд ирдэг','Бөөс|Толгой','Тахиа|Зодолддог','Тоншуул|Мод','Яст мэлхий|Хатуу','Далайн хав|Сахал','Баавгай|Өвөлжинө','Хэрэм|Самар','Аалз|Австрали','Зөгий|Цэцэг','Тоть|Дуурайдаг','Сармагчин|Мод','Тахь|Зэрлэг, дагшин','Хандгай|Эвэр','Галуу|Нүүдэл','Шонхор|Шумбах','Тарвага|Амттай','Гөлөг|Жижиг, гэрийн']},
- {id:'food', name:'Хоол', soon:false, words:[
-  'Бууз|Майонез','Хуушуур|Тос','Цуйван|Бест','Банштай шөл|Жижиг','Хорхог|Гол','Шарсан гамбир|Тостой','Боорцог|Цайнд хийдэг','Тараг|Цагаан','Хуурга|Будаа','Пицца|Өнгөлөг','Бургер|Талх','Суши|Самурай','Кимбап|Солонгос','Талх|Өглөө','Өндөг|Хальстай','Сүүтэй цай|Давстай','Бантан|Хутгасан','Зутан|Өтгөн','Цагаан будаа|Ширхэгтэй','Хоёр өдрийн өмнөх шөл|Үнэр','Хоёр дахь удаа халаасан хоол|Эрсдэл','Сургуулийн цайны хоол|Хямд','Хоолны газрын гуляш|Дефалт','Рамён|Ус','Хавирга|Саус','Айраг|Зун','Ааруул|Хатуу, том','Лапша|Хурдан','Ээжийн хоол|Хайр','Чипс|Нууцаар иднэ','Хямдралтай хоол|Амтгүй','Мөхөөлдөс|Хүйтэн','Шарсан тахиа|Цагаан сахал','Цай|Халуун','Лууван|Улбар шар','Чихэр|Хүүхэд','Шарсан төмс|Тосонд']},
- {id:'famous', name:'Монгол алдартан', soon:false, words:[
-  'Дуучин Болд|Хамаатан','Хубилай хаан|Хамаатан','Буянгийн Жагаа|Ууртай','Комедиан Батаа|Анхдагч','Д.Нацагдорж|Сахал','Орхонбаяр|ТОМ','Д.Сүхбаатар|100','Богд хаан|Төвөд','Хорлоогийн Чойбалсан|Дорнод','Ангууч|Секси','СексЦагаанБогд|Арчаагүй','Баярмагнай|Хором цэг ком','Н.Түвшинбаяр|Олимп','The Hu|Сахал']},
- {id:'things', name:'Эд зүйлс', soon:false, words:[
-  'Утас|хямдхан','Нүдний шил|нэмэх хасах ','Гар чийдэн|жорлон','Цүнх|Олон төрөл','Үзэг|Зэвсэг','Дэвтэр|Түлээ','Цаг|үнэ цэнтэй','Гутал|Сүхээ','Шүхэр|Буу','Түлхүүр|Хугарах','Хайч|Ой мод','Чихэвч|Хэрэгцээ','Толь|Эсрэг Ертөнц','Шүдний сойз|Өглөө үдэш','Дугуй|Дунд анги','Түрийвч|Арьс','Бээлий|Олон төрөл','Хөргөгч|Үнэр','Цэнэглэгч|Үргэлж дутдаг','Алдагдсан оймс|Орон доор','Хагарсан дэлгэц|Хогийн шүүр','Цэнэггүй утас|Затьралт','Хэзээ ч уншаагүй ном|Мотиваць','Хуучин Нокиа|Тоосго','Шалны шүүр|Шулам','Будаа агшаагч|Хэрэгцээ','Лифтний товч|Олон дардаг','Бэлгэвч|Үргэлж хэрэг болдог','Wi-Fi нууц үг|Cafe bene','Сэрүүлэг|Хэн ч хайрладаггүй','Хиймэл хөх|Хэрэгцээ','Тэшүүр|Дагз','Угаалгын машин|Вибратор','Эдийн засаг|Хүнд','Экс|Асуудалтай','Шалгалтын хуудас|Айдас','Нарны шил|Зун','Дэнлүү|Социалист','Автобусны карт|Үргэлж мартана']},
- {id:'custom', name:'Элирэлт', soon:true, words:[]}
-];
-// Илүү яриа өдөөдөг, бага зэрэг ёжтой нэмэлт үгс
-// Архив: өмнөх санаанууд; тоглоомын сан руу нэмэгдэхгүй, устгаж болно.
-const ARCHIVED_OLD_HINTS = {
- animal:['Муур|Чамайг үл тоомсорлодог өрөөний эзэн','Тагтаа|Хотын жинхэнэ эзэн','Хэрээ|Бусдын юманд сонирхолтой','СЭМҮТ|Чимээгүй мөртлөө эвгүй','Ялаа|Хэнд ч уригдаагүй зочин'],
- food:['Хөргөгчинд мартагдсан шөл|Нохой','Шатсан бууз|Гэмт хэрэг','Ус|70%','кофе|Амь амьдрал','Шоколад|Хар Цагаан'],
- famous:['Сурталчилгаан дээрх инфлюенсер|Амьдрал нь шүүлтүүртэй','Эксээ хүлээдэг хүн|Өрөвдөлтэй','Авга ах|Сахал','Группийн админ|Ааштай ажума','Зээл асуудаг хүмүүс|Гэнэт ах дүүс'],
- things:['Есүс|Хайр татам','Принтер|Хор','Лофтын хамгаалагч|Дотно','Шүршүүр|Даралт','Суганы үс|Хав Хар']
-};
-// Нэмэлт сан: тодорхойлолт биш, бодит scene/холбоосоор өгсөн сэжүүрүүд.
-const EXPANDED_WORDS = {
-animal:[
-'Панда|Хулсан мод','Коала|Мод тэвэрч унтдаг','Анааш|Хүзүү нь дуусдаггүй','Кенгуру|Халаастай','Зебра|Пижаматай мэт','Матар|Усанд чимээгүй','Далайн гахай|Инээмсэглэдэг','Халим|Далайн аварга','Наймаалж|Найман гар','Акул|Далайн сэрвээ','Сарьсан багваахай|Агуйгаас гардаг','Элбэнх|Хогоо ухдаг','Залхуу амьтан|Модноос буудаггүй','Зараа|Өөрийгөө бөмбөг болгодог','Лама|Нулимж мэднэ','Альпака|Ноосон царайтай','Усан үхэр|Шаварт хэвтдэг','Хирс|Хамар дээрээ эвэртэй','Гепард|Хурдны рекорд','Ирвэс|Цасан дээрх толбо','Буга|Зул сарын эвэр','Хандгай|Ойн том эвэр','Хэрэм|Самраа нуудаг','Булга|Усанд хөвдөг','Минж|Модон далан','Мэлхий|Бороо орохоор дуулдаг','Хамелеон|Өнгөө сольдог','Фламинго|Нэг хөл дээрээ','Тогоруу|Урт хөлтэй шувуу','Тоть|Хүний үг давтдаг','Тэмээн хяруул|Нисдэггүй том шувуу','Бүргэд|Өндрөөс хардаг','Шонхор|Ан хийдэг шувуу','Хун|Цагаан хүзүү','Туулай|Лууванд дуртай','Цаа буга|Өвлийн чарга','Гүрвэл|Сүүлээ орхидог','Игуана|Нуруундаа өргөстэй','Геккон|Хананд наалддаг','Тоншуул|Мод тогшдог','Морин загас|Далайн аав','Медуз|Тунгалаг хор','Далайн од|Таван мөчтэй','Краб|Хажуу тийш алхдаг','Мангас загас|Гүн усны гэрэл','Тоть загас|Шүрэн хад','Цагаан баавгай|Мөсөөр алхдаг','Бабуин|Улаан өгзөг','Горилла|Цээжээ дэлддэг','Лемур|Мадагаскар'
-],
-food:[
-'Рамен|Шөнө өлсөхөд','Сүши|Шар буурцгийн сүмс','Тако|Гараар иддэг','Буррито|Бүгдийг ороосон','Паста|Сэрээгээр ороодог','Лазанья|Давхаргатай','Хотдог|Стадионы хоол','Попкорн|Кино эхлэхэд','Донат|Дунд нь нүхтэй','Круассан|Өглөөний кофе','Тирамису|Какао дээрээ','Брауни|Дотроо зөөлөн','Чийзкейк|Сэрээгээр тасалдаг','Зайрмаг|Халуунд хайлдаг','Вафли|Дөрвөлжин хээтэй','Панкейк|Сироп асгадаг','Шарсан төмс|Кетчупгүй бол гунигтай','Наггетс|Соусанд дүрдэг','Пицца|Сүүлийн зүсэм дээр маргалддаг','Бургер|Ам ангайх сорилт','Тахианы далавч|Гар бохирдуулдаг','Самса|Гурвалжин халуун','Кебаб|Шөнө орой иддэг','Сэндвич|Хоёр талхны дунд','Салат|Эрүүл гэж өөрийгөө хуурна','Авокадо|Шарсан талх дээр','Мочи|Зажилж дуусдаггүй','Бабл ти|Доороо бөмбөлөгтэй','Кофе|Өглөөний аврал','Энергийн ундаа|Шалгалтын өмнөх шөнө','Текила|Давс, нимбэг','Шар айраг|Хүйтэн савтай','Дарс|Хундага өргөдөг','Виски|Мөстэй аяганд','Мохито|Гаа үнэртдэг','Колa|Мөс шажигнадаг','Лимонад|Зун уудаг','Шоколад|Нууж иддэг','Чипс|Киноны өмнө дуусдаг','Боорцог|Цайны хажууд','Хуушуур|Цагаан сарын үнэр','Банш|Шөлөнд хөвдөг','Бууз|Уураар жигнэдэг','Цуйван|Гурил нь урт','Хорхог|Халуун чулуу','Ааруул|Шүд шалгадаг','Ээзгий|Шаргал хатаамал','Тараг|Хөргөгчнөөс шууд','Өрөм|Цайны дээд талд','Айраг|Зуслангийн амт'
-],
-famous:[
-'Чингис хаан|Их эзэн','Өгэдэй хаан|Юань биш, өмнөх хаан','Тулуй|Эзэн хааны отгон хүү','Зүчи|Алтан ордтой холбоотой','Цагаадай|Цагаадайн улс','Мөнх хаан|Хубилайн ах','Аригбөх|Хаан ширээний өрсөлдөгч','Бөртэ үжин|Их хатан','Сорхугтани бэхи|Дөрвөн хүүгийн эх','Мандухай сэцэн хатан|Даян хааны хатан','Даян хаан|Халхын хаан','Алтан хан|Шарын шашин','Занабазар|Уран баримал','Өндөр гэгээн|Соёмбо үсэг','Богд хаан|Сүүлчийн хаан','Д.Сүхбаатар|Ардын хувьсгал','Х.Чойбалсан|Маршал','Ю.Цэдэнбал|Төрийн тэргүүн','Д.Нацагдорж|Миний нутаг','Б.Ринчен|Эрдэмтэн зохиолч','Ц.Дамдинсүрэн|Монголын нууц товчоо','Л.Түдэв|Зохиолч','Ч.Лодойдамба|Тунгалаг Тамир','Н.Жанцанноров|Төрийн дуулал','Б.Шарав|Зуурдын орон','С.Буяннэмэх|Сэтгүүлч зохиолч','Ж.Пүрэв|Гурван зангилаа','Ж.Гүррагчаа|Сансарт ниссэн','М.Анхцэцэг|Хүндийг өргөлт','П.Сэрдамба|Боксын ринг','Н.Түвшинбаяр|Жүдогийн алт','Б.Бат-Эрдэнэ|Улсын аварга','А.Сүхбат|Дархан аварга','Г.Өсөхбаяр|Дархан аварга','Д.Сумъяабазар|Жүдо бөх','Д.Дагвадорж|Асашорюү','М.Даваажаргал|Хакүхо','Т.Батмөнх|Сагсан бөмбөг','Ука|Шаргал үстэй дуучин','A Cool|Реп тайз','Rokit Bay|Микрофонтой','Ginjin|Trap хөгжим','The HU|Хөөмий рок','Номинжин|Олон хэлтэй дуучин','Жавхлан|Монгол дээлтэй тайз','Болд|Камертон','Амархүү|Оддын тайз','Баярцэнгэл|Stand-up тайз','Бат-Эрдэнэ|Комеди шоу','Ангууч|Streaming дэлгэц'
-],
-things:[
-'Бэлгэвч|Эмийн сангийн касс','Текила шил|Давс, нимбэгний хажууд','Шөнийн клубын бугуйвч|Орох хаалган дээр зүүдэг','Диско бөмбөг|Таазнаас эргэлддэг','DJ төхөөрөмж|Дуугаа нэмдэг','Караокены микрофон|Хүн бүр дуучин болдог','Неон гэрэл|Шөнө зураг авдаг','Асаагуур|Хэн нэгнээс гуйдаг','Powerbank|1 хувь дээр хайдаг','Цэнэглэгч|Хэн нэг нь аваад явсан','Чихэвч|Нэг тал нь ажилладаггүй','Утасны гэр|Хагарснаа нуудаг','Remote|Буйдангийн завсар','Wi-Fi router|Унтрааж асаадаг','Laptop|Цэнэглэгчгүй бол тоосго','Keyboard|Үйрмэг цуглуулдаг','Mouse|Click нь гацдаг','USB|Эхний удаа хэзээ ч зөв ордоггүй','Hard drive|Дурсамж хадгалдаг','Projector|Харанхуйд л гоё','Ring light|Нүүрийг гэрэлтүүлдэг','Selfie stick|Аяллын зураг','Polaroid|Шууд гардаг зураг','Tripod|Гурван хөлтэй','Sunglasses|Наргүй үед ч зүүдэг','Bucket hat|Зун гэнэт моод болдог','Sneakers|Цагаан байхад л гоё','High heels|Суухад амар','Handbag|Бүх юм ордог','Wallet|Карт л үлдсэн','Keychain|Түлхүүрээсээ том','Door key|Яг яарах үед олддоггүй','Alarm clock|Snooze даруулдаг','Watch|Цаг харахгүй зүүдэг','Umbrella|Бороогүй өдөр авч явдаггүй','Tissue|Хамгийн хэрэгтэй үед дуусдаг','Toothbrush|Аялалд мартдаг','Perfume|Лифтэнд хэт их цацдаг','Deodorant|Gym bag-д байдаг','Lip balm|Өвөл хайдаг','Makeup mirror|Машины нарны хаалтанд','Vape|Цэнэг нь дуусдаг','Playing cards|Нэг карт нь алга','Dice|Ширээн доор өнхөрдөг','Poker chip|Казиноны ширээ','Beer opener|Түлхүүрээр орлуулдаг','Shot glass|Ширээн дээр эгнэдэг','Cigarette case|Халаасанд хавтгай','Security wristband|Буулгах дургүй','Nightclub stamp|Өглөө болтол арилдаггүй'
-]
-};
-// ===== ЭНДЭЭС ЗАСВАРЛАХАД ХАМГИЙН АМАРХАН =====
-// "Монгол алдартан"-д 5 түүхэн хүн, бусад нь Gen Z-д танил уран бүтээлч,
-// контент бүтээгч, esports-ийн нэрс байна. Format: 'Нэр|танил scene/холбоос'
-EXPANDED_WORDS.famous = [
-  'Чингис хаан|Их эзэн','Д.Нацагдорж|Миний нутаг','Өндөр гэгээн Занабазар|Соёмбо','Ж.Гүррагчаа|Сансарт ниссэн','Мандухай сэцэн хатан|Даян хаан',
-  'The HU|Хөөмий рок','Uka|KIWI хамтлаг','Rokit Bay|Freestyle rap','Ginjin|Trap дуу','Seryoja|Hip-hop тайз','Big Gee|Монгол rap','Tsetse|Өмнө нь Youtuber','Vandebo|Хоёр залуугийн duo','Vande|Unana дуу','Young Mo’G|Mongol swag','ThunderZ|Rap battle','Opozit|Хосоороо rap','NENE|R&B хоолой','N.M.N|Эмэгтэй rap','Mrs M|Trap queen','Lil Thug E|Монгол trap','9SUULT|Улаан үс','Becca|Pop хоолой','Mvchi|Rap тайз','Babynna|Эмэгтэй rap','Baatarka|YouTube бичлэг','Ангууч|Live stream','The MongolZ|CS2 баг','bLitz|Mouse, keyboard','Techno|CS2 clutch','910|Esports тайз','Senzu|CS2 crosshair','mzinho|MVP цом','D.Bold|Камертон','A Cool|Реп дуу','Номинжин|Олон хэл','Энгүүн|The Voice','Амархүү|Оддын тайз','Энх-Эрдэнэ|X Factor','Жавхлан|Монгол дээлтэй дуучин','Болдбаатар|Төв цэнгэлдэх','Gennie|Rap тайз','Vandebo Ebo|Duo-ийн нөгөө тал','Tatar|Хуучны rap','Babar|Rap verse','IDRE|Хөгжмийн найруулагч','Magnolian|Indie хөгжим','Foux|Alternative pop','B.Tamir|YouTube дуу','Ninjin|Pop тайз'
-];
-
-// 100+ үг хүргэх нэмэлт: бүгд нь бодит зүйл, танил scene эсвэл хэрэглээтэй.
-const QUALITY_MORE = {
-  animal:[
-    'Шоргоолж|Мөрөөрөө явдаг','Цох|Гэрэл рүү нисдэг','Эрвээхэй|Цэцэг дээр суудаг','Соно|Усан дээр эргэлддэг','Хавч|Элсэн дээр нүхэлдэг','Бах|Бороо орохоор дуугардаг','Саламандр|Чийгтэй чулуун доор','Скатын загас|Элсэнд нуугддаг','Туна загас|Лаазанд ордог','Сардин|Олуулаа шахцалддаг','Пиранья|Шүд нь жижигхэн','Далайн морь|Эр нь хүүхэд тээдэг','Капибара|Бүх амьтантай найзалдаг','Мееркат|Сэрэмжлүүлэг харуулддаг','Вомбат|Дөрвөлжин баастай','Тас|Дээгүүр эргэлддэг','Пеликан|Том хошуутай','Цахлай|Хоол булаадаг','Хиена|Инээж байгаа мэт','Шилүүс|Чихэн дээрээ багстай'
+const portraits = {
+  "ThunderZ": [
+    "https://i.scdn.co/image/ab6761610000e5eb3c9767af1b59831a3e8d8b3f",
+    "https://open.spotify.com/artist/6MEnfJ5ZGJYdgP8WK4WESP"
   ],
-  food:[
-    'Кимчи|Хөргөгч дүүрэн үнэртдэг','Том ям|Исгэлэн халуун шөл','Фо|Шөлтэй гоймон','Паэлья|Том хайруулын таваг','Карри|Шар өнгөтэй будаа','Хуммус|Талханд түрхдэг','Фалафель|Дугуй вандуй','Гуакамоле|Авокадог нухдаг','Кесадилья|Бяслаг нь сунадаг','Нутелла|Талхан дээр түрхдэг','Мармелад|Өнгөт чихэр','Гамми баавгай|Уутнаас дуусдаг','Маршмеллоу|Гал дээр шардаг','Чуррос|Элсэн чихэрт өнхрүүлдэг','Макарон|Өнгөт жижиг бялуу','Эклер|Дотроо кремтэй','Капкейк|Дээрээ кремтэй','Овьёос|Өглөө усанд дэвтээдэг','Гранола|Тараг дээр цацдаг','Смүүти|Соруултай уудаг'
+  "Seryoja": [
+    "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/56/9f/fd/569ffd7e-9407-f28e-7e20-2df2a8025808/file_cropped.png/400x400bb.webp",
+    "https://www.shazam.com/event/11646dae-422a-4fe5-9747-419ea5c148be"
   ],
-  famous:[
-    'Камертон|Дөрвөн залуугийн хамтлаг','KIWI|Гурван эмэгтэйн хамтлаг','Guys|Boy band','Lumino|Монгол rap-ийн үе','Digital|Хуучны hip-hop','A-Sound|Live band','The Royal Heartaches|Indie тайз','Magnet Brain|Alternative хөгжим','Batzorig Vaanchig|Уртын дууны хоолой','Гангаа|Pop тайз','Ариуна|Эмэгтэй pop','Сарантуяа|Монгол pop хатагтай','Хурд|Rock тоглолт','Харанга|Амьд хөгжмийн тайз','Нисванис|Alternative rock','Никитон|Хуучны хит','Б.Амарсайхан|Киноны гол дүр','Ц.Цэрэнболд|Тайзны жүжигчин','А.Ганчимэг|Монгол кино','О.Дөлгөөн|Киноны дүр','М.Уранцэцэг|Жүдогийн татами','Б.Баасанхүү|Олимпийн медаль','Э.Содномпилжээ|Пара пауэрлифтинг','Н.Төгсцогт|Боксын бээлий','Б.Чинзориг|Боксын ринг','Д.Отгондалай|Олимпийн бокc','Т.Тулга|Чөлөөт бөх','О.Есүгэн|Байт харваа','Б.Сэр-Од|Марафон зам','Г.Ган-Эрдэнэ|Жүдо татами','Desant|Rap verse','Pacrap|Hip-hop тайз','Gvne|Монгол rap','BILL X 210|Trap beat','Baatarfly|Music video','Bektor Petrovic|Pop rock','Enkuush|Шинэ дуу','Jargalan|Дууны клип','Jason|Pop stage','Jonon|YouTube дуу','Khaliun|Эмэгтэй хоолой','Luuya|Streaming playlist','Maexst|Trap playlist','MagGod|Rap chorus','Maraljingoo|Pop video','Morningstar|Alternative sound','Namone|Эмэгтэй pop','OUTLAW|Rap crew','Orice|Music platform','Runaa|Acoustic тайз','Sash.|Indie playlist','Top Line|Chart дуу','Tserenpagma|Pop chorus','Ugee|Rap battle','XP|Hip-hop crew','Zoloo|Music video'
+  "Ginjin": [
+    "https://is1-ssl.mzstatic.com/image/thumb/Features124/v4/e6/c6/db/e6c6dbea-5cbc-85b1-13f7-11a76d23688e/pr_source.png/400x400bb.jpg",
+    "https://www.shazam.com/artist/ginjin/1367677814"
   ],
-  things:[
-    'Karaoke remote|Дуу сонгохдоо булаалддаг','Coaster|Аяганы доор тавьдаг','Ice bucket|Шил хүйтэн байлгадаг','Cocktail shaker|Сэгсэрдэг сав','Lemon slice|Текиланы хажууд','Bottle cap|Ширээн дээр эргэдэг','Bar menu|Үнэ нь гэнэт өндөр','Guest list|Нэр чинь байх ёстой','VIP rope|Цаана нь оруулахгүй','Dance floor|Гутал наалддаг','Speaker|Басс нь цээж доргиодог','Subwoofer|Доороос чичирдэг','Strobe light|Нүд анивчуулдаг','Laser light|Утаан дундуур гардаг','Photo booth|Дөрвөн зураг хэвлэдэг','Confetti cannon|Дээрээс цацардаг','Party hat|Зураг дээр л зүүдэг','Birthday candle|Үлээхээс өмнө зураг авдаг','Cake knife|Хэн ч угаахыг хүсдэггүй','Gift bag|Дотор нь юу байгааг таадаг'
+  "Cristiano Ronaldo": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/94/2025_Cristiano_Ronaldo_%28cropped%29.jpg",
+    "https://commons.wikimedia.org/wiki/Category%3APortrait_photographs_of_Cristiano_Ronaldo"
+  ],
+  "Lionel Messi": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/14/Lionel_Messi_26_June_2018_%28cropped%29.jpg",
+    "https://commons.wikimedia.org/wiki/File%3ALionel_Messi_26_June_2018_%28cropped%29.jpg"
+  ],
+  "MrBeast": [
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/MrBeast_in_2026_%28cropped1%29.png/960px-MrBeast_in_2026_%28cropped1%29.png",
+    "https://commons.wikimedia.org/wiki/File%3AMrBeast_in_2026_%28cropped1%29.png"
+  ],
+  "IShowSpeed": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/95/IShowSpeed_at_Chinatown_%28Portrait%29_01.jpg",
+    "https://commons.wikimedia.org/wiki/File%3AIShowSpeed_at_Chinatown_%28Portrait%29_01.jpg"
+  ],
+  "Taylor Swift": [
+    "https://universalmusic.fr/cached-images/b0ba6986-deb5-49d5-8e93-ee384f8efa38.jpg",
+    "https://universalmusic.fr/artistes/30068897102"
+  ],
+  "Billie Eilish": [
+    "https://universalmusic.fr/cached-images/c84ca771-8c52-4c82-863b-b7a36b6df659.jpg",
+    "https://universalmusic.fr/artistes/31924643971"
+  ],
+  "Jennie (BLACKPINK)": [
+    "https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/70/ad/af/70adaf86-02e0-d512-97e1-64572daa9e4b/ami-identity-fd6c71bb39caaa510d9e9f47a8921a43-2025-01-31T01-04-48.025Z_cropped.png/400x400bb.webp",
+    "https://www.shazam.com/cs-cz/artist/jennie/913944"
+  ],
+  "Ariana Grande": [
+    "https://images.universal-music.de/img/assets/629/629824/195/ariana-grande.jpg",
+    "https://www.universal-music.de/ariana-grande/news/ariana-grande-kuendigt-ihr-neues-album-petal-an-278997"
+  ],
+  "Justin Bieber": [
+    "https://media.gq.com/photos/56bcb218cdf2db6945d2ef93/4%3A3/w_2000%2Ch_1500%2Cc_limit/bieber-coverstory-square.jpg",
+    "https://www.gq.com/story/justin-bieber-gq-interview"
   ]
 };
-Object.entries(QUALITY_MORE).forEach(([id, words]) => EXPANDED_WORDS[id].push(...words));
+const excluded = new Set();
+// Нэг мөр нь нэг үг ба сэжүүр.
+const deck = rows => rows.trim().split('\n').map(row=>row.trim());
+const CATS = [
+{id:'animal',name:'Амьтан',words:deck(`
+Нохой|Хашаа
+Муур|Буйдан
+Морь|Тал
+Тэмээ|Элс
+Ямаа|Хад
+Хонь|Өвөл
+Үхэр|Сүү
+Гахай|Шавар
+Туулай|Ногоо
+Хулгана|Булан
+Хэрэм|Намар
+Үнэг|Заль
+Чоно|Сүрэг
+Баавгай|Ичих
+Арслан|Хаан
+Бар|Судал
+Заан|Хүнд
+Анааш|Навч
+Сармагчин|Мөчир
+Хулсны баавгай|Хоёр өнгө
+Тахь|Дархан цааз
+Буга|Ой
+Зараа|Хамгаалалт
+Могой|Гуужих
+Мэлхий|Бороо
+Матар|Эрэг
+Яст мэлхий|Удаан
+Халим|Гүн
+Далайн гахай|Ухаан
+Аварга загас|Шүд
+Наймаалж|Бэх
+Хавч|Хажуу тийш
+Бүргэд|Өндөр
+Шар шувуу|Шөнө
+Тагтаа|Талбай
+Тоть|Давталт
+Тахиа|Өглөө
+Нугас|Нуур
+Оцон шувуу|Мөс
+Тэмээн хяруул|Гүйлт
+Зөгий|Цэцэг
+Шоргоолж|Баг
+Эрвээхэй|Хувирал
+Шумуул|Зун
+Аалз|Булан
+Ялаа|Цонх
+Эмгэн хумс|Чийг
+Кенгуру|Үсрэлт`)},
+{id:'food',name:'Хоол',words:deck(`
+Бууз|Жигнүүр
+Хуушуур|Наадам
+Цуйван|Хайруулын таваг
+Банш|Жижиг
+Хорхог|Хөдөө
+Сүүтэй цай|Дулаацах
+Будаа|Халбага
+Шөл|Хүйтэн өдөр
+Боорцог|Өглөө
+Ааруул|Зун
+Тараг|Исгэлэн
+Өрөм|Хөөс
+Бяслаг|Хайлах
+Талх|Зүсэм
+Өндөг|Өглөөний цай
+Хиам|Хэрчим
+Бургер|Давхар
+Пицца|Хуваах
+Сүши|Ороох
+Рамен|Шөнө
+Кимчи|Хачир
+Токпокки|Халуун ногоо
+Шарсан төмс|Сүмс
+Шарсан тахиа|Хүргэлт
+Зайрмаг|Халуун өдөр
+Шоколад|Бэлэг
+Бялуу|Баяр
+Чихэр|Боодол
+Жигнэмэг|Үйрмэг
+Попкорн|Кино
+Чипс|Шаржигнах
+Донат|Дугуй
+Алим|Мод
+Гадил|Хальс
+Тарвас|Зун
+Усан үзэм|Багц
+Жүрж|Шүүс
+Гүзээлзгэнэ|Амттан
+Хан боргоцой|Арлын уур амьсгал
+Нимбэг|Ундаа
+Өргөст хэмх|Салат
+Улаан лооль|Сүмс
+Лууван|Үндэс
+Сонгино|Нүд
+Сармис|Үнэр
+Мөөг|Ой
+Эрдэнэ шиш|Үр
+Зөгийн бал|Наалдамхай`)},
+{id:'famous',name:'Олны танил',words:deck(`ThunderZ|Монгол рэп
+Seryoja|Уянгын дуу
+Ginjin|Хип хоп
+Cristiano Ronaldo|Европын хөлбөмбөг
+Lionel Messi|Өмнөд Америк
+MrBeast|Сорилт
+IShowSpeed|Шууд дамжуулалт
+Taylor Swift|Дууны үг
+Billie Eilish|Өвөрмөц хоолой
+Jennie (BLACKPINK)|К-поп
+Ariana Grande|Өндөр хоолой
+Justin Bieber|Канад`)},
+{id:'things',name:'Эд зүйлс',words:deck(`
+Утас|Халаас
+Чихэвч|Замд
+Цэнэглэгч|Аялал
+Зурагт|Зочны өрөө
+Удирдлага|Буйдан
+Зөөврийн компьютер|Цүнх
+Гар чийдэн|Майхан
+Дуулга|Хамгаалалт
+Микрофон|Тайз
+Камер|Дурсамж
+Гитар|Хуруу
+Төгөлдөр хуур|Хоёр өнгө
+Хөргөгч|Шөнө
+Индүү|Халуун
+Тоос сорогч|Чимээ
+Данх|Уур
+Аяга|Бариул
+Халбага|Шөл
+Савх|Хос
+Таваг|Ширээ
+Хайч|Цаас
+Үзэг|Гарын үсэг
+Баллуур|Алдаа
+Шугам|Математик
+Ном|Чимээгүй
+Дэвтэр|Хичээл
+Үүргэвч|Сургууль
+Түлхүүр|Гадагш гарах
+Түрийвч|Карт
+Толь|Өглөө
+Сам|Үс
+Шүдний сойз|Өглөө, орой
+Алчуур|Ус
+Дэр|Зүүд
+Хөнжил|Дулаан
+Сандал|Завсарлага
+Хөшиг|Нар
+Шүхэр|Цаг агаар
+Малгай|Салхи
+Бээлий|Өвөл
+Оймс|Хос
+Пүүз|Заал
+Нүдний шил|Хараа
+Бугуйн цаг|Хоцрох
+Унадаг дугуй|Жийх
+Бөмбөг|Баг
+Лаа|Төрсөн өдөр
+Бөгж|Бэлэг`)},
+{id:'custom', name:'Элирэлт', soon:true, words:[]}
+];
 
-CATS.forEach(c => {
-  if (!EXPANDED_WORDS[c.id]) return;
-  // Энэ ангилалд түүхэн нэрсээр дүүргэхээс сэргийлж тусдаа 50-н санг хэрэглэнэ.
-  c.words = c.id === 'famous' ? [...EXPANDED_WORDS.famous] : [...c.words, ...EXPANDED_WORDS[c.id]];
-});
 const pw = x => { const [w,h] = x.split('|'); return {w, h:h||''}; };
 
 // ============ ТОГЛООМ ============
@@ -187,10 +354,6 @@ const I = {
   back:'<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
   home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>'};
 const bar = () => `<div class="bar"><button class="ib" id="bk" aria-label="Буцах">${I.back}</button><button class="ib" id="hm" aria-label="Нүүр хуудас">${I.home}</button></div>`;
-const wireLegacy = (back, ask) => {
-  const go = f => () => (!ask || confirm('Тоглоомыг зогсоох уу?')) && f();
-  $('#bk').onclick = go(back); $('#hm').onclick = go(home);
-};
 const wire = back => {
   $('#bk').onclick = back;
   $('#hm').onclick = showExitDialog;
@@ -239,11 +402,25 @@ function cats(){
     <div><h2>Ангилал</h2><p class="sub">Нэг ба түүнээс олныг сонгоно. Үг сонгосон ангиллуудаас санамсаргүй гарна.</p></div>
     <div class="cats">${CATS.map(c => c.soon
       ? `<button class="cat" disabled><b>${c.name}</b><small class="soon">Тун удахгүй</small></button>`
-      : `<button class="cat" data-id="${c.id}" aria-pressed="${S.picked.has(c.id)}"><b>${c.name}</b><small>${c.words.length} үг</small></button>`).join('')}</div>
+      : `<button class="cat" data-id="${c.id}" aria-pressed="${S.picked.has(c.id)}"><b>${c.name}</b><small>${c.id==="famous"?(c.words.length-excluded.size)+" хүн":c.words.length+" үг"}</small></button>`).join('')}</div>
+    <details id="people"><summary>Танихгүй хүнээ хасах</summary>
+    <p class="sub">Бүгд таньдаг хүмүүсээ үлдээгээрэй. Дор хаяж 2 хүн сонгоно.</p>
+    ${Object.keys(portraits).map((name,i)=>`<label><input type="checkbox" value="${esc(name)}" ${excluded.has(name)?'':'checked'}>${esc(name)}</label>`).join('')}</details>
     <div class="grow"></div>
     <button class="btn" id="go">Тоглоом эхлэх</button>`;
   wire(home);
-  const sync = () => $('#go').disabled = S.picked.size === 0;
+  const sync = () => {
+    $('#people').hidden=!S.picked.has('famous');
+    const count=Object.keys(portraits).length-excluded.size;
+    $('.cat[data-id=famous] small').textContent=count+' хүн';
+    app.querySelectorAll('#people input').forEach(el=>el.disabled=el.checked&&count<=2);
+    $('#go').disabled=!S.picked.size;
+  };
+  $('#people').onchange=e=>{
+    const el=e.target;
+    if(el.checked)excluded.delete(el.value);else excluded.add(el.value);
+    sync();
+  };
   app.querySelectorAll('.cat[data-id]').forEach(b => b.onclick = () => {
     const id = b.dataset.id;
     S.picked.has(id) ? S.picked.delete(id) : S.picked.add(id);
@@ -255,75 +432,76 @@ function cats(){
 
 function start(){
   const pool = CATS.filter(c => S.picked.has(c.id) && !c.soon && c.words.length);
-  const allChoices = pool.flatMap(cat => cat.words.map(raw => ({cat, ...pw(raw)})));
+  const allChoices = pool.flatMap(cat => cat.words.map(raw => ({cat, ...pw(raw)}))).filter(x=>x.cat.id!=="famous"||!excluded.has(x.w));
   let choices = allChoices.filter(item => !S.usedWords.has(`${item.cat.id}:${item.w}`));
   // Сонгосон сан бүхэлдээ дууссан үед л түүхийг цэвэрлэнэ.
   if (!choices.length) { S.usedWords.clear(); choices = allChoices; }
   const picked = choices[rnd(choices.length)];
   S.usedWords.add(`${picked.cat.id}:${picked.w}`);
   S.cat = picked.cat; S.word = picked.w; S.hintTxt = picked.h;
-  const ids = S.names.map((_,j)=>j).sort(()=>Math.random()-.5);
+  const ids=S.names.map((_,j)=>j);
+  for(let j=ids.length-1;j>0;j--){const t=rnd(j+1); [ids[j],ids[t]]=[ids[t],ids[j]]}
+  if(S.cat.id==='famous'){const img=new Image(); img.referrerPolicy='no-referrer'; img.src=portraits[S.word][0]}
   S.imps = new Set(ids.slice(0, S.k));
   S.i = 0; S.accused = new Set(); S.starter = S.names[rnd(S.names.length)];
   reveal();
 }
 
+function face(){
+  if(S.cat.id!=='famous') return '';
+  return `<img class="face" alt="" draggable="false" referrerpolicy="no-referrer" hidden onload="this.hidden=false" onerror="this.remove()" src="${esc(portraits[S.word][0])}">`;
+}
 function reveal(){
-  const n = S.names.length, isImp = S.imps.has(S.i), last = S.i === n-1;
-  const secret = isImp
-    ? `<div class="secret bad"><b>Imposter</b>${S.hint && S.hintTxt ? `<small>Сэжүүр: ${esc(S.hintTxt)}</small>` : ''}</div>`
-    : `<div class="secret"><b>${esc(S.word)}</b><small>Үгээ санаарай</small></div>`;
-  app.innerHTML = `${bar()}
+  const n=S.names.length, last=S.i===n-1, imp=S.imps.has(S.i);
+  app.innerHTML=`<section class="turn">
+    ${bar()}
     <div class="who"><small>${S.i+1} / ${n}</small><b>${esc(S.names[S.i])}</b><div class="dots">${S.names.map((_,j)=>`<i class="${j<=S.i?'d':''}"></i>`).join('')}</div></div>
-    <div class="stage">${secret}<div class="lid" id="lid">Дарж барьвал нээгдэнэ</div></div>
-    <button class="btn" id="next" disabled>${last ? 'Тоглоом эхлүүлэх' : 'Дараагийн тоглогч'}</button>`;
-  wire(cats, true);
-  const lid = $('#lid'); let seen = false;
-  lid.addEventListener('pointerdown', e => { e.preventDefault(); lid.setPointerCapture?.(e.pointerId); lid.classList.add('open'); seen = true; });
-  ['pointerup','pointercancel','pointerleave'].forEach(t => lid.addEventListener(t, () => { lid.classList.remove('open'); if (seen) $('#next').disabled = false; }));
-  lid.addEventListener('contextmenu', e => e.preventDefault());
-  $('#next').onclick = () => { S.i++; last ? play() : pass(); };
+    <div class="answer" aria-hidden="true"></div>
+    <div class="curtain"><div>Дэлгэцийн хаана ч дарж бариарай<span>Хуруугаа авахад үг нуугдана</span></div></div>
+    <button class="btn" id="next" disabled>${last?'Тоглоом эхлүүлэх':'Дараагийн тоглогч'}</button>
+  </section>`;
+  window.scrollTo(0,0);
+  const panel=$('.turn'), answer=$('.answer'), next=$('#next');
+  let pointer=null, timer, seen=false;
+  function hide(){
+    clearTimeout(timer);
+    pointer=null;
+    panel.classList.remove('opened');
+    answer.setAttribute('aria-hidden','true');
+    answer.replaceChildren();
+    next.disabled=!seen;
+  }
+  panel.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0||e.target.closest('button')||$('#exitDialog')||pointer!==null)return;
+    e.preventDefault();
+    pointer=e.pointerId;
+    panel.setPointerCapture(pointer);
+    timer=setTimeout(()=>{
+      if(!panel.isConnected || $('#exitDialog'))return hide();
+      answer.innerHTML=imp?`<b class="bad">Imposter</b>${S.hint?`<small>Сэжүүр · ${esc(S.hintTxt)}</small>`:''}`:`${face()}<b>${esc(S.word)}</b>`;
+      answer.setAttribute('aria-hidden','false');
+      panel.classList.add('opened');
+      timer=setTimeout(()=>{seen=true},230);
+    },180);
+  };
+  panel.onpointerup=panel.onpointercancel=panel.onlostpointercapture=e=>{if(e.pointerId===pointer)hide()};
+  panel.oncontextmenu=e=>e.preventDefault();
+  panel.onpointerleave=e=>{if(e.pointerId===pointer)hide()};
+  panel.conceal=hide;
+  wire(cats);
+  $('#hm').onclick=()=>{hide();showExitDialog()};
+  next.onclick=()=>{hide();S.i++;last?play():reveal()};
 }
-
-function pass(){
-  const next = S.names[S.i];
-  app.innerHTML = `${bar()}
-    <div class="pad">
-      <div class="notice"><b>Нууц хадгалагдлаа.</b><small>Утсаа ${esc(next)}-д өгөөд, бусад нь дэлгэц рүү бүү хараарай.</small></div>
-      <div class="big">Дараагийн тоглогч бэлэн үү?</div>
-    </div>
-    <button class="btn" id="ready">${esc(next)} бэлэн</button>`;
-  wire(cats, true);
-  $('#ready').onclick = reveal;
-}
-
-function play(){
-  gameBriefing(); return;
-  app.innerHTML = `${bar()}
-    <div class="pad">
-      <p class="sub">Тоглоом эхэллээ</p>
-      <div class="big">${esc(S.starter)}</div>
-      <p class="sub">эхэлнэ. Ээлжлэн үгийн шинж чанарыг хэлнэ.<br>3 тойргийн дараа бүгд амаар санал өгнө.</p>
-    </div>
-    <button class="btn" id="end">Imposter-г харуулах</button>`;
-  wire(cats, true);
-  $('#end').onclick = finish;
-}
-
-function finish(){
-  renderFinish(); return;
-  const names = [...S.imps].map(j => esc(S.names[j])).join(', ');
-  app.innerHTML = `${bar()}
-    <div class="pad">
-      <p class="sub">${S.imps.size > 1 ? 'Imposter-ууд' : 'Imposter'}</p>
-      <div class="big bad">${names}</div>
-      <p class="sub">Нууц үг</p>
-      <div class="big">${esc(S.word)}</div>
-    </div>
-    <button class="btn" id="again">Дахин тоглох</button>${by}`;
-  wire(play);
-  $('#again').onclick = cats;
-}
+function conceal(){ $('.turn')?.conceal() }
+window.addEventListener('blur',conceal);
+window.addEventListener('pagehide',conceal);
+document.addEventListener('visibilitychange',conceal);
+document.addEventListener('selectstart',e=>{if(!e.target.closest?.('input.name:focus'))e.preventDefault()});
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'&&!e.target.matches?.('input.name:focus'))e.preventDefault();
+});
+function play(){gameBriefing()}
+function finish(){renderFinish()}
 
 function gameBriefing(){
   S.accused = new Set();
@@ -369,7 +547,7 @@ function renderFinish(){
   const names = [...S.imps].map(j => esc(S.names[j])).join(', ');
   const correct = S.accused.size === S.imps.size && [...S.accused].every(j => S.imps.has(j));
   app.innerHTML = `${bar()}<div class="pad"><div class="result ${correct?'win':'lose'}"><p class="sub">${correct ? 'Баг зөв таалаа' : 'Imposter хожлоо'}</p><div class="big ${correct?'':'bad'}">${correct ? 'Ялалт!' : 'Сайн нуугдлаа'}</div></div>
-    <p class="sub">${S.imps.size > 1 ? 'Imposter-ууд' : 'Imposter'}</p><div class="big bad">${names}</div><p class="sub">Нууц үг</p><div class="big">${esc(S.word)}</div></div>
+    <p class="sub">${S.imps.size > 1 ? 'Imposter-ууд' : 'Imposter'}</p><div class="big bad">${names}</div><p class="sub">Нууц үг</p>${face()}<div class="big">${esc(S.word)}</div>${S.cat.id==='famous'?`<a rel="noreferrer" target="_blank" href="${esc(portraits[S.word][1])}">Зургийн эх сурвалж</a>`:''}</div>
     <button class="btn" id="again">Дахин тоглох</button>${by}`;
   wire(play); $('#again').onclick = cats;
 }
