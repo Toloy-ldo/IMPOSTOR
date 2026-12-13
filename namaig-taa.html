@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#19142b">
+<title>Намайг таа · Party Games</title>
+<meta name="description" content="Найз чинь алийг сонгох бол? 4–8 найз нэг утсаар тоглоорой.">
+<style>
+:root{color-scheme:dark;--ink:#19142b;--paper:#fffaed;--acid:#d5fa70;--lilac:#c1acff;--peach:#ff9475;--dim:#c5bdd9;--line:#504564}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#362957,transparent 60%),var(--ink);color:var(--paper);font:16px/1.42 system-ui,sans-serif}
+button{border:0;color:inherit;background:none;font:inherit;font-weight:720;min-width:44px;min-height:44px;padding:0;cursor:pointer;touch-action:manipulation;transition:transform .14s,background .15s}
+button:active{transform:scale(.96)}button:focus-visible,summary:focus-visible{outline:3px solid #ff986d;outline-offset:3px}
+h1,h2,p,ol{margin:0}h1,h2{line-height:1.08;letter-spacing:-.045em;text-wrap:balance}
+h1{font-size:clamp(38px,10vw,54px);font-weight:920}
+h2{font-size:26px}svg{vertical-align:middle}
+#root{max-width:496px;margin:auto;padding: max(14px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom));min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:16px}
+header,.row,.pill,.brand,.cta,.mid{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{min-height:44px}.brand{font-size:13px;letter-spacing:.06em;font-weight:900;gap:7px}.brand svg{width:28px}
+.icon{border-radius:50%;background:#ffffff0e;border:1px solid #ffffff28;display:grid;place-items:center}
+small,.mini{font-size:13px;font-weight:700;color:var(--dim)}
+.center{text-align:center}.mid{justify-content:center}
+.hero{width:100%;display:block;height:clamp(108px,22dvh,192px);margin:0 auto 6px}
+.intro{margin:auto 0}.intro p{color:var(--dim);font-size:clamp(14px,4vw,17px);margin:10px auto 0;text-wrap:balance}
+.setup{margin:auto 0 0}.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:11px}
+.numbers button{height:clamp(46px,6.8dvh,62px);border:1px solid var(--line);border-radius:17px;font-size:21px;background:#ffffff09}
+.numbers button[aria-pressed=true]{background:var(--lilac);border-color:var(--lilac);color:var(--ink);box-shadow:0 3px 0 #7854c1}
+.notes{padding:0;display:grid;gap:10px;list-style:none;font-size:15px}
+.notes li{display:flex;align-items:center;gap:12px}
+.notes b,.num{width:31px;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--lilac);color:var(--ink);flex:none;font-weight:900}
+.notes li:nth-child(2) b,.opt:nth-child(2) .num{background:var(--peach)}
+.notes li:nth-child(3) b,.opt:nth-child(3) .num{background:var(--acid)}
+.startNotes{padding:16px 0;border-block:1px solid #ffffff22}
+.cta{background:var(--acid);color:var(--ink);width:100%;min-height:57px;justify-content:center;border-radius:18px;font-size:18px;font-weight:850;box-shadow:0 4px 0 #88a949;margin-bottom:5px;padding:9px 12px;gap:15px}
+.pill{border-radius:40px;border:1px solid #ffffff38;background:#ffffff0a;color:#eae3ff;justify-content:center;font-size:14px;padding:6px 15px}
+.tag{font-size:12px;letter-spacing:.09em;font-weight:850;text-transform:uppercase}
+.progress{display:flex;gap:6px}.progress i{height:5px;border-radius:7px;background:var(--line);flex:1}.progress .done{background:var(--lilac)}.progress .now{background:var(--acid)}.progress .pass{background:transparent;border:1px solid var(--line)}
+.turn{display:flex;align-items:center;gap:10px}.turn strong{display:block;font-size:clamp(21px,6vw,27px);letter-spacing:-.03em}
+.turn svg{width:44px;flex:none}.turn small{font-size:14px;font-weight:500}
+.card{background:var(--paper);color:var(--ink);padding:20px;border-radius:26px;box-shadow:0 5px 0 var(--lilac);margin-bottom:5px;animation:appear .22s ease-out}
+.card .tag{color:#67479b}.card h2{font-size:clamp(21px,5.8vw,28px);line-height:1.2;margin:10px 0 17px;letter-spacing:-.03em}
+.options{padding:0;list-style:none;font-weight:670}.opt{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #21163e26;line-height:1.3}.opt:last-child{padding-bottom:0}
+.num{border:1.5px solid var(--ink);font-size:16px}
+.tools{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}.tools button{font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px;flex:auto;font-weight:650}
+.foot{margin-top:auto;display:grid;gap:9px}.foot .row>*{flex:1}.foot .pill{font-size:15px;padding:8px 5px}
+.more{background:var(--lilac);border-radius:17px;padding:14px 16px;color:var(--ink);font-size:17px;font-weight:700;margin-bottom:4px}
+.count{font-size:24px;font-weight:900;text-align:center;line-height:1.2;padding:14px 6px;background:var(--peach);color:var(--ink);border-radius:16px}
+dialog{color:var(--paper);background:#2c2342;border:1px solid #665482;width:min(92vw,410px);padding:24px 20px;border-radius:25px;box-shadow:0 20px 100px #0008}
+dialog::backdrop{background:#0c081cba;backdrop-filter:blur(6px)}dialog p{color:#ddd4f3}dialog section{display:grid;gap:18px}dialog .pill{width:100%}
+.finish{margin:auto 0;display:grid;gap:16px}.finish p{color:var(--dim);text-wrap:balance}.finish .tag{color:var(--acid)}
+@keyframes appear{from{opacity:.6;transform:translateY(6px)}}
+@media(max-width:365px),(max-height:695px){#root{gap:10px;padding: max(9px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom))}.hero{height:clamp(78px,16dvh,121px)}.startNotes{padding:10px 0}.notes{font-size:14px;gap:7px}.notes b{width:25px}.card{padding:14px 15px}.card h2{font-size:21px;margin:6px 0 11px}.opt{padding:7px 0;font-size:15px}.cta{min-height:49px;font-size:16px}.turn small{font-size:13px}.tools button{font-size:13px}.foot{gap:6px}.turn svg{width:37px}.foot .pill{font-size:14px}}
+@media(orientation:landscape) and (max-height:500px) and (min-width:650px){#root{max-width:920px;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:9px 22px}header{grid-column:1/-1}.intro,.finish{grid-row:2/5;grid-column:1}.hero{height:115px}.card{grid-column:1;grid-row:2/6;margin:auto 0}.progress,.turn,.tools,.inplay{grid-column:2}.inplay{margin:0}.startNotes{border:0}.card h2{font-size:19px}.opt{font-size:14px}.card{width:100%}}
+h1[tabindex],h2[tabindex]{outline:0}
+@media(min-height:760px){#root:has(.inplay) .turn{margin-top:auto}#root:has(.inplay) .card{margin-top:7px}#root:has(.inplay) .opt{padding-block:14px}#root:has(.inplay) .opt:last-child{padding-bottom:0}}
+@media(max-height:600px) and (orientation:portrait){#root:has(.inplay){gap:5px;padding:5px 12px max(8px,env(safe-area-inset-bottom))}.turn small{font-size:12px}.turn strong{font-size:19px}.card h2{font-size:19px;line-height:1.18;text-wrap:pretty}.card{border-radius:19px;padding:12px}.opt{font-size:14px;padding:6px 0;gap:8px}.num{width:28px}.inplay .cta{min-height:44px}.progress{margin-block:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="root"></main>
+<dialog id="modal" aria-labelledby="dlgtitle"></dialog>
+<script>
+const cards=[["Уулзалт","Караокед миний мэддэг ганц дуу явж эхэллээ. Би яах вэ?","Микрофон авна","Суудлаасаа дагаж дуулна","Найзыгаа татаж босгоно","Ямар дуу явбал би шууд босох вэ?"],
+["Уулзалт","Олуулаа авахуулсан зургаас би түрүүлж юуг харах вэ?","Өөрийнхөө царайг","Хэн нүдээ анисныг","Ард нь юу орсныг","Манайхны аль зургийг би хэзээ ч устгахгүй вэ?"],
+["Уулзалт","Хоолны газар сонгож чадалгүй хагас цаг боллоо. Би яах вэ?","Байнга ордог газраа хэлнэ","Шинэ газар хайна","Хоёр газраас шодож сонгоно","Биднийг ганц санал дээр нэгтгэх хоол юу вэ?"],
+["Уулзалт","Би оччихлоо. Бусад нь «Одоо гарлаа» гэж байна. Би яах вэ?","Юм захиалаад сууна","Ойр хавиар алхана","Хоосон ширээний зураг явуулна","Би хэдэн минутын дараа утасдах бол?"],
+["Уулзалт","Ширээн дээр сүүлчийн зүсэм пицца үлдлээ. Би яах вэ?","Авах хүн байгаа эсэхийг асууна","Хуваах санал гаргана","Хэн авахыг хүлээнэ","Ямар хоол байсан бол шууд авах вэ?"],
+["Уулзалт","Надтай яг адилхан хувцастай найз ороод ирлээ. Би яах вэ?","Хамт зургаа авхуулна","Нэг хувцсаа солино","Хэн анзаарахыг харна","Би хэнтэй хамгийн амархан ижилсэх вэ?"],
+["Уулзалт","Тоглоомын дүрэм дээр маргаан гарлаа. Би яах вэ?","Албан ёсны дүрмийг хайна","Олонхын саналаар шийднэ","Өөрсдөө дүрэм зохионо","Бидэнд ямар хөгжилтэй дүрэм хэрэгтэй вэ?"],
+["Уулзалт","Найзын төрсөн өдөрт би ямар бэлэг сонгох вэ?","Яг хэрэгтэй зүйл","Бидний дурсамжтай зүйл","Хамт хийх сонирхолтой зүйл","Намайг хамгийн их баярлуулах жижиг бэлэг юу вэ?"],
+["Уулзалт","Кино эхлэхэд арван минут үлдлээ. Би түрүүлж хаашаа явах вэ?","Попкорны дараалал руу","Танхимд суудлаа олохоор","Хоцорч байгаа найзаа тосохоор","Киноны үеэр миний хажууд суухад ямар байдаг вэ?"],
+["Уулзалт","Хамтдаа нэг зураг авахуулах гэтэл утас тогтоогч алга. Би яах вэ?","Хажуугийн хүнээс гуйна","Юм түшүүлж цаг тааруулна","Гараа сунгаад селфи хийнэ","Хамгийн хөгжилтэй бүтэлгүй зураг хэний утсанд байгаа бол?"],
+["Уулзалт","Манайхан гэнэт бүжиглэж эхэллээ. Би яах вэ?","Шууд дунд нь орно","Сууж байгаад хэмнэл дагана","Дараагийн дууг сонгоно","Би ямар хөдөлгөөнийг хамгийн олон давтдаг вэ?"],
+["Уулзалт","Уулзалт тарлаа. Би гэртээ очоод түрүүлж юу хийх вэ?","«Харьсан уу?» гэж бичнэ","Өнөөдрийн зургуудаа үзнэ","Шууд унтана","Өнөөдрийн аль мөчийг маргааш хүртэл ярих бол?"],
+["Аялал","Тэрэлж явахад надад нэг ажил өгвөл би алийг сонгох вэ?","Дуу тавих","Зам заах","Идэх юм бэлдэх","Надад алийг нь хамгийн тайван даатгах вэ?"],
+["Аялал","Хөдөө буугаад сүлжээ тасарлаа. Би эхлээд яах вэ?","Өндөрлөг газар хайна","Хөзөр гаргана","Орчноо сонирхоно","Би сүлжээгүй хэд хоноод утсаа мартчих бол?"],
+["Аялал","Замд дэлгүүр орлоо. Нэг л юм авбал би алийг авах вэ?","Шаржигнасан зууш","Хүйтэн ундаа","Амттан","Надад яг юу авч өгөх байсан бэ?"],
+["Аялал","Бороо ороод зугаалга хойшиллоо. Би юу санал болгох вэ?","Гэртээ тоглох","Кино үзэх","Бороонд алхах","Юуны төлөө би бороог үл тоогоод гарах вэ?"],
+["Аялал","Автобусаар хол явахад би аль суудлыг авах вэ?","Цонхны дэргэд","Гарцын хажууд","Арын урт суудалд найзуудтайгаа","Замд миний хажууд суувал унтаж чадах уу?"],
+["Аялал","Өглөө нар мандахыг харахаар тохирлоо. Би яах вэ?","Бүгдийг сэрээнэ","Хүн дуудвал босно","Дараа нь зургийг нь үзнэ","Намайг сэрээх хамгийн найдвартай арга юу вэ?"],
+["Аялал","Шинэ хотод ганцхан цагийн зав гарлаа. Би хаачих вэ?","Нутгийн хоол амсана","Өндрөөс хотыг харна","Жижиг гудамжаар тэнэнэ","Надад аль хотод нэг цаг лав хүрэхгүй вэ?"],
+["Аялал","Цүнх дүүрлээ. Би алийг нь заавал багтаах вэ?","Нэмэлт хувцас","Жижиг дэр","Замын хүнс","Миний цүнхнээс ямар санаанд оромгүй юм гарах бол?"],
+["Аялал","Бид замын салаан дээр төөрчихлөө. Би яах вэ?","Өмнөх уулзвар руу буцна","Газрын зурагтай тулгана","Ойрхон хүнээс асууна","Би хамгийн сүүлд хаана төөрсөн бол?"],
+["Аялал","Нуурын эрэг дээр буулаа. Би түрүүлж яах вэ?","Усанд хөлөө дүрнэ","Зураг авах өнцөг хайна","Дэвсгэрээ дэлгээд хэвтэнэ","Энд нэг л дуу тавих бол би алийг тавих вэ?"],
+["Аялал","Аяллын дурсгалд ганц зүйл авч үлдвэл би алийг сонгох вэ?","Хэвлэсэн зураг","Жижиг бэлэг дурсгал","Замын тэмдэглэл","Надад одоо ч байдаг хуучин дурсгал юу бол?"],
+["Аялал","Гэр лүүгээ буцах замд бүгд унтжээ. Зорчигч би яах вэ?","Дагаад унтана","Цонхоор харж дуу сонсоно","Жолоочтой ярилцана","Замд би ямар сэдвээр хэдэн цаг ч ярьж чадах вэ?"],
+["Өдөр тутам","Өглөөний эхний хичээл цуцлагдлаа. Би яах вэ?","Дахиад унтана","Тайван өглөөний цай ууна","Хоцорсон ажлаа амжуулна","Аль хэдийн оччихсон бол яах вэ?"],
+["Өдөр тутам","Утасны цэнэг 2% үлдлээ. Би түрүүлж яах вэ?","Хүнд хэл хүргэнэ","Хэрэгтэй зүйлээ зураг болгож хадгална","Цэнэглэгч хайна","Миний утас хамгийн эвгүй үед хэзээ унтарч байсан бол?"],
+["Өдөр тутам","Үзэх гэж байсан киноныхоо төгсгөлийг мэдчихлээ. Би яах вэ?","Яаж тэгж төгссөнийг нь үзнэ","Хэсэг хойшлуулна","Өөр кино сонгоно","Төгсгөлийг нь мэдсэн ч дахиж үздэг кино бий юу?"],
+["Өдөр тутам","Найз гурван минутын дуут зурвас явуулжээ. Би яах вэ?","Шууд сонсоно","Хурдасгаж сонсоно","Орой сонсохоор үлдээнэ","Би ямар мэдээг гурван минут ярих вэ?"],
+["Өдөр тутам","Сэрүүлэг дуугарлаа. Миний гар түрүүлж юу руу очих вэ?","Дахин сануулах товч руу","Утасны мэдэгдэл рүү","Хөнжил рүү","Би өглөө хэдэн сэрүүлэг тавьдаг бол?"],
+["Өдөр тутам","Дэлгүүрт хоёр касс зэрэг нээгдлээ. Би яах вэ?","Хамгийн богино дараалалд орно","Сагснуудыг нь ажиглана","Байрнаасаа хөдлөхгүй","Миний сонгосон дараалал ихэвчлэн яадаг вэ?"],
+["Өдөр тутам","Хоол захиалахдаа цэснээс би түрүүлж юуг харах вэ?","Зургийг","Үнийг","Орцыг","Би ямар орц хараад шууд бодлоо өөрчлөх вэ?"],
+["Өдөр тутам","Өрөөгөө цэгцэлж байгаад хуучин дэвтрээ оллоо. Би яах вэ?","Суугаад уншина","Нэг хуудсыг нь найз руу явуулна","Шууд буцааж хийнэ","Арын хуудсанд нь юу зурсан байх бол?"],
+["Өдөр тутам","Маргааш амралт. Орой надад хоёр цаг сул гарлаа. Би яах вэ?","Явж хүнтэй уулзана","Эхлүүлсэн юмаа дуусгана","Юу ч төлөвлөхгүй хэвтэнэ","Сул цагтай болохоороо би хэнд түрүүлж бичдэг бол?"],
+["Өдөр тутам","Өдрийн хоолны үлдэгдэл ганц хүнд хүрнэ. Би яаж идэх вэ?","Яг хэвээр нь халаана","Өөр юм нэмээд шинэчилнэ","Дараа идэхээр хадгална","Маргааш нь илүү гоё болдог хоол юу вэ?"],
+["Өдөр тутам","Чихэвчээ гэртээ мартчихлаа. Автобусанд би яах вэ?","Гадагшаа харж явна","Утсаараа юм уншина","Нүдээ аниад амарна","Миний чихэвчинд сүүлд ямар дуу явсан бол?"],
+["Өдөр тутам","Гэрт гэнэт тог тасарлаа. Би түрүүлж яах вэ?","Цонхоороо бусад айлыг харна","Гэрэл гаргах юм хайна","Гэрийнхнээ дуудаж тоглоно","Тоггүй нэг оройг бид яаж өнгөрөөх вэ?"],
+["Гэнэтийн явдал","Танихгүй хүн над руу даллалаа. Би яах вэ?","Буцааж даллана","Араа эргэж харна","Таниагүй царайлж өнгөрнө","Тэр хүн хэн байвал би хамгийн их гайхах вэ?"],
+["Гэнэтийн явдал","Хоолны газар миний дургүй хачир ирлээ. Би яах вэ?","Солих боломж асууна","Найзтайгаа солино","Тавагныхаа зах руу түлхэнэ","Миний тавагнаас хамгийн түрүүнд юу алга болох вэ?"],
+["Гэнэтийн явдал","Би өөр ангид ороод суучихжээ. Яах вэ?","Чимээгүй босоод гарна","Инээж байгаад уучлалт гуйна","Завсарлага хүртэл суучихна","Андуурснаа би юунаас мэдсэн бол?"],
+["Гэнэтийн явдал","Миний хэлсэн онигоонд хэн ч инээсэнгүй. Би яах вэ?","Өөрөө инээнэ","Яагаад инээдтэйг тайлбарлана","Шууд сэдвээ солино","Ямар онигоонд би ганцаараа инээдэг вэ?"],
+["Гэнэтийн явдал","Тайзан дээрээс намайг дуудлаа. Би яах вэ?","Шууд босно","Найзыгаа дагуулна","Өөр хүн санал болгоно","Ямар тэмцээнд бол би сайн дураараа гарах вэ?"],
+["Гэнэтийн явдал","Гэрийн үүдэнд танихгүй муур сууж байна. Би яах вэ?","Зураг аваад эзнийг нь асууна","Холхон тойроод өнгөрнө","Суугаад жаахан ажиглана","Түүнд би ямар нэр өгөх бол?"],
+["Гэнэтийн явдал","Би гудамжинд дуртай дуучинтайгаа таарлаа. Яах вэ?","Зураг авхуулж болохыг асууна","Дуртай дуугаа хэлж талархана","Зүгээр л хараад өнгөрнө","Яг хэн байвал би үгээ мартах вэ?"],
+["Гэнэтийн явдал","Онлайнаар авсан хувцас төсөөлснөөс том иржээ. Би яах вэ?","Солиулна","Томоор нь өмсөнө","Таарах хүнд бэлэглэнэ","Намайг ямар өнгийн хувцастай төсөөлөхөд хэцүү вэ?"],
+["Гэнэтийн явдал","Шинэ үс засалт минь бодсоноос өөр болчихлоо. Би яах вэ?","Засуулахыг хүснэ","Хэд хоног дасаж үзнэ","Малгайгаа гаргана","Надад огт туршиж үзээгүй ямар засалт зохих вэ?"],
+["Гэнэтийн явдал","Найзын утас минийхтэй адилхан дуугарлаа. Би яах вэ?","Шууд халаасаа тэмтэрнэ","Найз руугаа харна","Дуустал нь тоохгүй","Надад ямар хонхны ая зохих вэ?"],
+["Гэнэтийн явдал","Миний захиалсан амттан дуусжээ. Би яах вэ?","Төстэйг нь авна","Зөөгчийн санал болгосныг авна","Амттангүй гарна","Юуны төлөө би өөр газар хүртэл явах вэ?"],
+["Гэнэтийн явдал","Чатанд миний бага насны зураг гарч ирлээ. Би яах вэ?","Өөр нэгийг нэмж явуулна","Хэн олсныг асууна","Ганц эможи үлдээнэ","Намайг бага байхад ямар хочтой байсан гэж боддог вэ?"],
+["Төсөөлөл","Надад өдөр бүр нэг цаг нэмэгдвэл би юунд зарцуулах вэ?","Нойронд","Шинэ чадвар сурахад","Найзуудтайгаа уулзахад","Яг юу сурч эхлэх бол?"],
+["Төсөөлөл","Би нэг чадварыг шууд эзэмшинэ. Алийг нь сонгох вэ?","Ямар ч хэлээр ярих","Сонссон аяа тоглох","Харснаа яг дуурайж зурах","Тэр чадвараа би хэнд түрүүлж үзүүлэх вэ?"],
+["Төсөөлөл","Манай найзуудын тухай кино хийвэл би ямар ажил авах вэ?","Гол дүрд тоглоно","Найруулна","Хөгжмийг нь сонгоно","Киноны нэр юу байх вэ?"],
+["Төсөөлөл","Би жижигхэн газар нээвэл алийг сонгох вэ?","Шөнийн цайны газар","Ширээний тоглоомын кафе","Хуучин номын дэлгүүр","Тэнд манайхны ямар хөгжилтэй дүрэм үйлчлэх вэ?"],
+["Төсөөлөл","Цаг хугацаагаар ганц удаа аялбал би хаашаа явах вэ?","Бага насныхаа нэг өдөр рүү","Өөрийнхөө арван жилийн дараах амьдрал руу","Намайг төрөхөөс өмнөх хот руу","Би юу авч буцахыг хүсэх бол?"],
+["Төсөөлөл","Гэрт минь нэг нууц өрөө нэмэгдлээ. Юу болгох вэ?","Жижиг кино театр","Тоглоомын өрөө","Чимээгүй амрах булан","Надаас өөр хэн хамгийн их ашиглах вэ?"],
+["Төсөөлөл","Нэг өдөр амьтадтай ярьж чадвал би хэнтэй нь түрүүлж ярих вэ?","Гэрийн нохойтой","Гудамжны мууртай","Хотын тагтаатай","Миний эхний асуулт юу байх вэ?"],
+["Төсөөлөл","Намайг дагаж нэг хөгжим байнга эгшиглэнэ. Би алийг сонгох вэ?","Киноны сүртэй ая","Тайван төгөлдөр хуур","Хөгжилтэй бүжгийн хэмнэл","Миний амьдралын яг ямар мөчид тэр ая тохирох вэ?"],
+["Төсөөлөл","Нэг л хоолыг насан турш үнэгүй идэх эрх авлаа. Би алийг сонгох вэ?","Бууз","Цуйван","Пицца","Сарын дараа би сонголтдоо харамсах болов уу?"],
+["Төсөөлөл","Би өөрийнхөө хуулбартай нэг өдөр уулзана. Эхлээд яах вэ?","Ажлаа хуваана","Өөртэйгөө өрсөлдөнө","Найзуудаа гайхшируулна","Бид хоёрыг хэн түрүүлж ялгах бол?"],
+["Төсөөлөл","Шууд хүссэн газартаа очих хаалга гарч ирлээ. Би хаашаа орох вэ?","Дулаахан далайн эрэг рүү","Хүнгүй уулын байшин руу","Завгүй том хот руу","Би хэнийг дагуулж явах бол?"],
+["Төсөөлөл","Маргаашнаас би нэг зүйлээ хэзээ ч алга болгохгүй. Алийг сонгох вэ?","Түлхүүрээ","Чихэвчээ","Түрийвчээ","Өөр юу жагсаалтад оруулах вэ?"]];
+const $=id=>document.getElementById(id),root=$('root'),modal=$('modal');
+const paths={help:'M9 9a3 3 0 1 1 4 2.83c-1 .5-1 1-1 2.17 M12 18h.01 M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',arrow:'M4 12h16m-7-7 7 7-7 7',exit:'M6 6l12 12M18 6 6 18',swap:'M4 8h16l-4-4M20 16H4l4 4',next:'M5 5l9 7-9 7zM19 5v14',talk:'M5 18l-2 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H5M8 9h8M8 13h4',timer:'M20 14a8 8 0 1 1-16 0 8 8 0 0 1 16 0M12 14l3-3M10 2h4'};
+const icon=n=>'<svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>';
+const spark='<path d="M0-23Q3-3 21 0Q3 3 0 23Q-3 3-21 0Q-3-3 0-23Z"/>';
+const face='<path fill="#d5fa70" d="M0-57 15-39 34-51 35-30 58-28 45-9 62 5 41 14 48 37 24 33 16 55 0 40-17 55-23 32-47 37-41 14-62 5-44-10-58-28-34-29-33-51-14-39Z"/><g fill="#211832"><ellipse cx="-12" cy="-8" rx="5.5" ry="11"/><ellipse cx="12" cy="-8" rx="5.5" ry="11"/></g><path d="M-14 10Q0 29 15 9" fill="none" stroke="#211832" stroke-width="5" stroke-linecap="round"/>';
+const badge='<svg viewBox="-63 -61 126 122" aria-hidden="true">'+face+'</svg>';
+const art='<svg class="hero" viewBox="0 0 340 168" aria-hidden="true"><g fill="#c1acff"><g transform="translate(33 47) scale(.65)">'+spark+'</g><g transform="translate(294 132) scale(.65)">'+spark+'</g><circle cx="309" cy="60" r="4"/><circle cx="48" cy="131" r="3"/></g><g transform="translate(112 89) rotate(-13) scale(1.28)">'+face+'</g><g transform="translate(226 95) rotate(12)"><path fill="#ff9475" stroke="#2c2147" stroke-width="5" d="M-56 17V-7a56 56 0 0 1 112 0v24Q56 49 24 49H-24Q-56 49-56 17Z"/><g fill="#fffbe9"><ellipse cx="-19" cy="-11" rx="15" ry="21"/><ellipse cx="10" cy="-11" rx="15" ry="21"/></g><g fill="#211832"><ellipse cx="-25" cy="-9" rx="7" ry="11"/><ellipse cx="4" cy="-9" rx="7" ry="11"/></g><path d="M-12 21q10-8 19-2" fill="none" stroke="#211832" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(272 27) rotate(12)"><path d="M-26 0a26 24 0 1 1 21 24l-15 8 3-14Q-26 11-26 0" fill="#c1acff"/><path d="M-7-7q2-10 12-6 8 4 1 11L0 3v2M0 13v.2" fill="none" stroke="#211832" stroke-width="5" stroke-linecap="round"/></g></svg>';
+const help='<button class="icon" id="help" aria-label="Дүрэм">'+icon('help')+'</button>';
+const header='<header><div class="brand">'+badge+' PARTY GAMES</div>'+help+'</header>';
+const notes='<ol class="notes"><li><b>1</b>Ээлжийн хүн өөрийн хариуг бодно.</li><li><b>2</b>Бусад нь тэр хүний сонголтыг таана.</li><li><b>3</b>Гурав тоолоод 1, 2 эсвэл 3 хуруугаа зэрэг харуулна.</li></ol>';
+let n=4,round=1,turn=0,passed=[],chosen,opts,clock=null,used=[],recent=[],prevTopic='',lastTap=0;
+const key='party.namaig.cards.1';
+try{
+ const data=JSON.parse(localStorage.getItem(key));
+ const valid=a=>Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&cards[i]);
+ if(data&&valid(data.used)&&valid(data.recent)){
+  used=[...new Set(data.used)];recent=data.recent.slice(0,8);prevTopic=cards[recent[0]]?.[0]||'';
+ }
+}catch{}
+const rand=max=>Math.floor(Math.random()*max);
+function draw(){
+ if(used.length>=cards.length)used=[];
+ let pool=cards.map((_,i)=>i).filter(i=>!used.includes(i));
+ function prefer(test){const subset=pool.filter(test);if(subset.length)pool=subset}
+ prefer(i=>!recent.includes(i));prefer(i=>cards[i][0]!==prevTopic);
+ const id=pool[rand(pool.length)];chosen=cards[id];prevTopic=chosen[0];
+ opts=chosen.slice(2,5);
+ for(let i=2;i>0;i--){const j=rand(i+1);[opts[i],opts[j]]=[opts[j],opts[i]]}
+ used.push(id);recent=[id,...recent].slice(0,8);
+ try{localStorage.setItem(key,JSON.stringify({used,recent}))}catch{}
+}
+function display(s){
+ cancelCount();root.innerHTML=s;window.scrollTo(0,0);
+ if($('help'))$('help').onclick=rules;
+ const h=root.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}
+}
+function ask(title,body,actions){
+ cancelCount();modal.innerHTML='<section><h2 id="dlgtitle">'+title+'</h2>'+body+actions.map(([t],i)=>'<button class="'+(i?'pill':'cta')+'">'+t+'</button>').join('')+'</section>';
+ modal.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{modal.close();actions[i][1]?.()});modal.showModal();
+}
+function rules(){
+ ask('Яаж тоглох вэ?',notes+'<p>Эхний картыг уншсан хүнээс эхэлнэ. Дараа нь цагийн зүүний дагуу ээлжилнэ. Утас дамжуулах шаардлагагүй.</p><p>Ээлжийн хүний хариутай таарвал зөв таалаа! Оноо бичихгүй. Хуруугаар үзүүлэхэд хэцүү бол дугаараа хэлээрэй.</p><p>«Карт солих» нь хүнийг солихгүй. «Өнжих» нь ээлжийг шилжүүлнэ. Хүн бүр нэг удаа ээлжилбэл үе дуусна.</p>',[['Ойлголоо']]);
+}
+function home(){
+ display(header+'<section class="center intro">'+art+'<h1>Намайг таа</h1><p>Найз чинь алийг сонгох бол?</p></section><div class="startNotes">'+notes+'</div><section class="setup"><div class="row"><b>Хэдүүлээ тоглох вэ?</b><small>Нэг утас</small></div><div role="group" aria-label="Хүний тоо" class="numbers">'+[4,5,6,7,8].map(i=>'<button aria-pressed="'+(n===i)+'">'+i+'</button>').join('')+'</div></section><button id="start" class="cta">Тоглож эхлэх '+icon('arrow')+'</button>');
+ const numbers=root.querySelectorAll('.numbers button');
+ numbers.forEach(b=>b.onclick=()=>{n=Number(b.textContent);numbers.forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('start').onclick=()=>begin(1);
+}
+function begin(r){round=r;turn=0;passed=[];showCard()}
+function advance(pass=false){
+ if(pass)passed.push(turn);
+ turn++;
+ if(turn===n)finish();else showCard()
+}
+function showCard(){
+ draw();
+ display('<header><button id="exit" class="icon" aria-label="Гарах">'+icon('exit')+'</button><b>Үе '+round+'　·　Ээлж '+(turn+1)+' / '+n+'</b>'+help+'</header>'+
+ '<div class="progress" aria-hidden="true">'+Array.from({length:n},(_,i)=>'<i class="'+(i===turn?'now':passed.includes(i)?'pass':i<turn?'done':'')+'"></i>').join('')+'</div>'+
+ '<div class="turn">'+badge+'<div><strong>'+(turn?(turn+1)+'-р хүний ээлж':'Уншигчийн ээлж')+'</strong><small>'+(turn?'Цагийн зүүний дагуу ээлжилнэ.':'Бусад нь уншигчийн хариуг таана.')+'</small></div></div>'+
+ '<article class="card"><div class="tag">'+chosen[0]+'</div><h2>'+chosen[1]+'</h2><ol class="options">'+opts.map((o,i)=>'<li class="opt"><b class="num">'+(i+1)+'</b>'+o+'</li>').join('')+'</ol></article>'+
+ '<div class="tools"><button id="swap">'+icon('swap')+'Карт солих</button><button id="pass">'+icon('next')+'Өнжих</button></div>'+
+ '<div class="foot inplay"><div id="signal" aria-live="assertive" aria-atomic="true"></div><div id="more" class="more" hidden>'+chosen[5]+'</div>'+
+ '<div class="row"><button id="count" class="pill">'+icon('timer')+'Тоолох</button><button class="pill" aria-expanded="false" aria-controls="more" id="talk">'+icon('talk')+'Яриа задлах</button></div>'+
+ '<button id="next" class="cta">'+(turn+1===n?'Үе дуусгах':'Дараагийн хүн')+icon('arrow')+'</button></div>');
+ $('exit').onclick=()=>ask('Энэ үеэс гарах уу?','<p>Одоо тоглож байгаа ээлж дуусна. Үзсэн картуудыг сан дуусах хүртэл өнжинө.</p>',[['Үргэлжлүүлэх'],['Эхлэл рүү буцах',home]]);
+ $('pass').onclick=()=>ask('Ээлжээ өнжих үү?','<p>Энэ удаа өөр хүнээр үргэлжлүүлж болно. Зөвхөн асуултаа өөрчлөх бол карт солиорой.</p>',[['Ээлжээ өнжих',()=>advance(true)],['Карт солих',showCard],['Буцах']]);
+ const once=fn=>()=>{let t=performance.now();if(lastTap&&t-lastTap<330)return;lastTap=t;fn()};
+ $('swap').onclick=once(showCard);$('next').onclick=once(()=>advance());
+ $('talk').onclick=()=>{cancelCount();$('more').hidden=!$('more').hidden;$('talk').setAttribute('aria-expanded',!$('more').hidden);if(!$('more').hidden)$('next').scrollIntoView({block:'nearest'})};
+ $('count').onclick=countdown;
+}
+function cancelCount(){
+ clearInterval(clock);clock=null;
+ if($('signal')){$('signal').textContent='';$('signal').className='';$('count').innerHTML=icon('timer')+'Тоолох'}
+}
+function countdown(){
+ if(clock!==null)return cancelCount();
+ $('more').hidden=true;$('talk').setAttribute('aria-expanded','false');
+ const out=$('signal');out.className='count';let left=3;out.textContent=left;$('count').textContent='Болих';$('count').scrollIntoView({block:'nearest'});
+ clock=setInterval(()=>{left--;
+ if(left>0)out.textContent=left;
+ else if(!left)out.textContent='Зэрэг харуул!';
+ else if(left===-2)cancelCount()
+ },1000)
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCount()});
+function finish(){
+ const done=n-passed.length;
+ display(header+'<section class="finish center">'+art+'<div class="tag">'+round+'-р үе · '+done+' / '+n+' хүн хариуллаа</div><h1>'+(done?'Тойрог дууслаа!':'Бүгд өнжлөө')+'</h1><p>'+(done?'Хэний хариу хамгийн санаанд оромгүй байсан бэ?':'Дараагийн үед өөр картууд гарна.')+'</p></section><div class="foot"><button class="cta" id="again">Дахиад нэг үе '+icon('arrow')+'</button><button id="home">Эхлэл рүү буцах</button></div>');
+ $('again').onclick=()=>begin(round+1);$('home').onclick=home;
+}
+home();
+</script></body></html>
