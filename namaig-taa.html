@@ -164,17 +164,21 @@ function rules(){
  ask('Яаж тоглох вэ?',notes+'<p>Эхний картыг уншсан хүнээс эхэлнэ. Дараа нь цагийн зүүний дагуу ээлжилнэ. Утас дамжуулах шаардлагагүй.</p><p>Ээлжийн хүний хариутай таарвал зөв таалаа! Оноо бичихгүй. Хуруугаар үзүүлэхэд хэцүү бол дугаараа хэлээрэй.</p><p>«Карт солих» нь хүнийг солихгүй. «Өнжих» нь ээлжийг шилжүүлнэ. Хүн бүр нэг удаа ээлжилбэл үе дуусна.</p>',[['Ойлголоо']]);
 }
 function home(){
+ window.pgStep?.(2);
  display(header+'<section class="center intro">'+art+'<h1>Намайг таа</h1><p>Найз чинь алийг сонгох бол?</p></section><div class="startNotes">'+notes+'</div><section class="setup"><div class="row"><b>Хэдүүлээ тоглох вэ?</b><small>Нэг утас</small></div><div role="group" aria-label="Хүний тоо" class="numbers">'+[4,5,6,7,8].map(i=>'<button aria-pressed="'+(n===i)+'">'+i+'</button>').join('')+'</div></section><button id="start" class="cta">Тоглож эхлэх '+icon('arrow')+'</button>');
  const numbers=root.querySelectorAll('.numbers button');
  numbers.forEach(b=>b.onclick=()=>{n=Number(b.textContent);numbers.forEach(x=>x.setAttribute('aria-pressed',x===b))});
  $('start').onclick=()=>begin(1);
 }
-function begin(r){round=r;turn=0;passed=[];showCard()}
+function begin(r){
+ window.pgStep?.(6,'start');round=r;turn=0;passed=[];showCard()}
 function advance(pass=false){
+ window.pgStep?.(6,pass?'skip':'turn');
  if(pass)passed.push(turn);
  turn++;
  if(turn===n)finish();else showCard()
 }
+function swapCard(){window.pgStep?.(6,'skip');showCard()}
 function showCard(){
  draw();
  display('<header><button id="exit" class="icon" aria-label="Гарах">'+icon('exit')+'</button><b>Үе '+round+'　·　Ээлж '+(turn+1)+' / '+n+'</b>'+help+'</header>'+
@@ -186,9 +190,9 @@ function showCard(){
  '<div class="row"><button id="count" class="pill">'+icon('timer')+'Тоолох</button><button class="pill" aria-expanded="false" aria-controls="more" id="talk">'+icon('talk')+'Яриа задлах</button></div>'+
  '<button id="next" class="cta">'+(turn+1===n?'Үе дуусгах':'Дараагийн хүн')+icon('arrow')+'</button></div>');
  $('exit').onclick=()=>ask('Энэ үеэс гарах уу?','<p>Одоо тоглож байгаа ээлж дуусна. Үзсэн картуудыг сан дуусах хүртэл өнжинө.</p>',[['Үргэлжлүүлэх'],['Эхлэл рүү буцах',home]]);
- $('pass').onclick=()=>ask('Ээлжээ өнжих үү?','<p>Энэ удаа өөр хүнээр үргэлжлүүлж болно. Зөвхөн асуултаа өөрчлөх бол карт солиорой.</p>',[['Ээлжээ өнжих',()=>advance(true)],['Карт солих',showCard],['Буцах']]);
+ $('pass').onclick=()=>ask('Ээлжээ өнжих үү?','<p>Энэ удаа өөр хүнээр үргэлжлүүлж болно. Зөвхөн асуултаа өөрчлөх бол карт солиорой.</p>',[['Ээлжээ өнжих',()=>advance(true)],['Карт солих',swapCard],['Буцах']]);
  const once=fn=>()=>{let t=performance.now();if(lastTap&&t-lastTap<330)return;lastTap=t;fn()};
- $('swap').onclick=once(showCard);$('next').onclick=once(()=>advance());
+ $('swap').onclick=once(swapCard);$('next').onclick=once(()=>advance());
  $('talk').onclick=()=>{cancelCount();$('more').hidden=!$('more').hidden;$('talk').setAttribute('aria-expanded',!$('more').hidden);if(!$('more').hidden)$('next').scrollIntoView({block:'nearest'})};
  $('count').onclick=countdown;
 }
@@ -209,8 +213,10 @@ function countdown(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelCount()});
 function finish(){
  const done=n-passed.length;
+ window.pgStep?.(done?8:9,done?'finish':'empty');
  display(header+'<section class="finish center">'+art+'<div class="tag">'+round+'-р үе · '+done+' / '+n+' хүн хариуллаа</div><h1>'+(done?'Тойрог дууслаа!':'Бүгд өнжлөө')+'</h1><p>'+(done?'Хэний хариу хамгийн санаанд оромгүй байсан бэ?':'Дараагийн үед өөр картууд гарна.')+'</p></section><div class="foot"><button class="cta" id="again">Дахиад нэг үе '+icon('arrow')+'</button><button id="home">Тохиргоо руу буцах</button><a class="pg-other" href="games.html">Бусад тоглоом →</a></div>');
  $('again').onclick=()=>begin(round+1);$('home').onclick=home;
 }
 home();
-</script></body></html>
+</script><script defer src="stats.js"></script>
+</body></html>

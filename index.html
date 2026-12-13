@@ -652,7 +652,7 @@ function showExitDialog(skip=false){
   </div>`);
   const close = () => $('#exitDialog')?.remove();
   $('#stay').onclick = close;
-  $('#leave').onclick = skip?start:home;
+  $('#leave').onclick = skip?()=>start(true):home;
   $('#exitDialog').onclick = e => { if (e.target.id === 'exitDialog') close(); };
 }
 function label(j){
@@ -663,6 +663,7 @@ const by = '<p class="by">Created by Tuugy</p>';
 const logo = `<a class="pg-home" href="games.html" aria-label="Party Games · Тоглоомууд руу буцах"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg><svg aria-hidden="true" viewBox="0 0 56 52" width="44" height="42" fill="none"><g transform="rotate(-9 28 26)"><path fill="#d3fa70" d="M4 20Q4 4 21 4H36Q52 4 52 20v6q0 15-16 15H24L11 49l2-10Q4 35 4 26Z"/><path stroke="#181326" stroke-linecap="round" stroke-width="4.4" d="M20 16v4m15-4v4M19 27q9 10 18-1"/></g><path fill="#ff9c74" stroke="#181326" stroke-width="1.5" d="M46 0q1 10 10 11-9 1-10 11-1-10-10-11Q45 10 46 0Z"/></svg><span>Party Games</span></a><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="42" cy="42" r="28" fill="#1a0f10" stroke="#e5352b" stroke-width="7"/><path d="M62 62l24 24" stroke="#0a0a0c" stroke-width="13" stroke-linecap="round"/><path d="M62 62l24 24" stroke="#e5352b" stroke-width="5" stroke-linecap="round"/><path d="M28 30a20 20 0 0 1 14-9" stroke="#fff" stroke-opacity=".5" stroke-width="4" fill="none" stroke-linecap="round"/><text x="42" y="54" text-anchor="middle" font-size="34" font-weight="800" fill="#e5352b" font-family="Manrope,sans-serif">?</text></svg><b>IMPOSTER</b></div>`;
 
 function home(){
+ window.pgStep?.(1);
   S.round=1;
   window.scrollTo(0,0);
   const grab = () => { const v=[...app.querySelectorAll('input.name')].map(e=>e.value.trim()); if(v.length) S.names=v; };
@@ -690,6 +691,7 @@ function home(){
 }
 
 function cats(){
+ window.pgStep?.(10);
   window.scrollTo(0,0);
   app.innerHTML = `${bar()}
     <div><h2>Ангилал</h2><p class="sub">Нэг эсвэл хэд хэдэн ангилал сонгоорой.</p></div>
@@ -763,9 +765,10 @@ function pickCard(){
   saveDeck();
   return {...x,h:x.hints[ix]};
 }
-function start(){
+function start(replaceWord=false){
   const picked=pickCard();
   if(!picked)return cats();
+  window.pgStep?.(3,replaceWord===true?'skip':'start');
   S.cat=picked.cat;S.word=picked.w;S.hintTxt=picked.h;
   S.prompt='';S.promptPool=[];
   const ids=S.names.map((_,j)=>j);
@@ -872,6 +875,7 @@ function promptNext(){
   $('#inspire').textContent='Өөр асуулт';
 }
 function gameBriefing(){
+ window.pgStep?.(4);
   window.scrollTo(0,0);
   S.accused=new Set();
   app.innerHTML=`${bar()}
@@ -889,6 +893,7 @@ function gameBriefing(){
   $('#skip').onclick=()=>showExitDialog(true);
 }
 function vote(){
+ window.pgStep?.(5);
   window.scrollTo(0,0);
   const limit = S.k;
   app.innerHTML = `${bar()}<div class="vote-intro"><h2>Хэнийг сэжиглэж байна?</h2><p class="sub">${limit===1?'Гурав тоолоод сэжиглэсэн хүнээ зэрэг заагаарай. Тэнцвэл тайлбарыг нь сонсоод дахин заана.':'Гурав тоолоод нэг хүн рүү зэрэг заагаарай. Хамгийн олон санал авсан хүнийг сонгоно. Ингэж '+limit+' хүн сонгоорой. Тэнцвэл дахин заана.'}</p></div>
@@ -917,6 +922,7 @@ function vote(){
 }
 
 function renderFinish(){
+ window.pgStep?.(7,'finish');
   window.scrollTo(0,0);
   const names = [...S.imps].map(j => esc(label(j))).join(', ');
   const correct = S.accused.size === S.imps.size && [...S.accused].every(j => S.imps.has(j));
@@ -939,5 +945,6 @@ function renderFinish(){
 
 home();
 </script>
+<script defer src="stats.js"></script>
 </body>
 </html>
