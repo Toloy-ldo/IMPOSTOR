@@ -1,121 +1,118 @@
-// Optional play counters. Only fixed numeric fields and a short-lived ticket leave this tab.
+// Aggregate game counters. Nothing is sent for browsing or configuring a game.
 ;(()=>{
 'use strict'
-const api='https://party-games-insights-mn.meanderingdulse32.chatgpt.site',key='pg-insights-1',ttl=1800000
-const game=document.getElementById('app')?1:document.getElementById('root')?2:0
-const probe=location.hash==='#pg-check'
-let current=game,busy=false,notice='',enabled=false,started=false
-const read=()=>{try{
- let v=JSON.parse(sessionStorage.getItem(key))
- if(v&&Array.isArray(v.a)&&Date.now()-v.time<ttl&&Date.now()-v.born<82800000)return v
- sessionStorage.removeItem(key)
-}catch{}return null}
-const save=v=>sessionStorage.setItem(key,JSON.stringify(v))
-const request=(path,body)=>fetch(api+path,{method:body?'POST':'GET',body,credentials:'omit',mode:'cors',cache:'no-store',keepalive:true,referrerPolicy:'no-referrer',redirect:'error'})
-const validTicket=t=>/^\d{10}\.[\da-f-]{36}\.[a-f\d]{64}$/.test(t)
-async function send(){
- if(busy||!enabled||probe)return
- let s=read()
- if(!s||s.sent===s.a[1])return
+const api='https://party-games-insights-mn.meanderingdulse32.chatgpt.site'
+const key='pg-rounds-2',ttl=1800000,hour=3600000
+const game=document.getElementById('app')?'i':document.getElementById('root')?'n':''
+const check=location.hash==='#pg-check'
+let temp=null,memory=false,busy=false,retry=0,timer=null,active=false,round=null
+function load(){
+ if(memory)return temp
+ try{return JSON.parse(sessionStorage.getItem(key))}catch{memory=true;return temp}
+}
+function save(state){
+ temp=state
+ if(!memory)try{sessionStorage.setItem(key,JSON.stringify(state))}catch{memory=true}
+}
+function request(path,data){
+ return fetch(api+path,{method:data?'POST':'GET',body:data?JSON.stringify(data):undefined,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',mode:'cors',redirect:'error',keepalive:true,signal:typeof AbortSignal!=='undefined'&&AbortSignal.timeout?AbortSignal.timeout(12000):undefined}).then(res=>{if(!res.ok)throw Error();return res.text()})
+}
+async function ticket(){
+ const t=await request('/ticket')
+ if(!/^\d{10}\.[\da-f-]{36}\.[a-f\d]{64}$/.test(t))throw Error()
+ return t
+}
+async function flush(){
+ if(busy)return
  busy=true
+ clearTimeout(timer)
  try{
- if(!s.a[0]){
- const ticket=await (await request('/ticket')).text()
- if(!validTicket(ticket))throw Error()
- const latest=read()
- if(!enabled||!latest||latest.born!==s.born)return
- latest.a[0]=latest.a[0]||ticket;save(latest);s=latest
+ while(true){
+ const s=load(),e=s?.q?.[0]
+ if(!e)break
+ if(Date.now()-e.at>=23*hour){s.q.shift();save(s);continue}
+ if(!e.t){
+ const t=await ticket(),now=load()
+ if(!now?.q?.length||now.q[0].index!==e.index)break
+ now.q[0].t=now.q[0].t||t
+ save(now);continue
  }
- const res=await request('/collect',JSON.stringify(s.a))
- if(!res.ok||await res.text()!=='ok')throw Error()
- let v=read()
- if(v&&v.a[0]===s.a[0]){v.sent=Math.max(v.sent,s.a[1]);save(v)}
- notice=''
- }catch{notice='Холбогдсонгүй. Дараагийн үйлдлээр дахин оролдоно.'}
- finally{
- busy=false
- let v=read()
- if(enabled&&v&&v.a[1]>s.a[1])void send()
+ // A misconfigured phone clock must not block later counts.
+ const serverHour=Math.floor(Number(e.t.split('.')[0])/3600)
+ const bucket=e.h>serverHour+1||e.h<serverHour-24?serverHour:e.h
+ if(await request('/count',[e.t,bucket,e.code])!=='ok')throw Error()
+ const fresh=load()
+ if(fresh?.q?.[0]?.t===e.t){fresh.q.shift();save(fresh)}
+ retry=0
  }
+ }catch{timer=setTimeout(flush,Math.min(60000,1500*2**Math.min(6,retry++)))}
+ finally{busy=false}
 }
-function track(stage,action){
- current=stage
- if(!enabled||probe)return
- try{
- const v=read()
- if(!v){enabled=false;paint();return}
- const a=v.a
- if(!a[2]&&game)a[2]=game
+function count(stage,action){
+ if(!game)return
+ const now=Date.now()
+ let s=load(),code=''
  if(action==='start'){
- started=true
- if(a[5]+a[7])a[9]=1
- a[game===1?4:6]++
- }else if(action==='finish'){
- if(!started)return
- started=false;a[game===1?5:7]++
- }else if(action==='skip')a[8]++
- else if(action==='empty')started=false
- else if(stage===a[3]&&a[1]&&Date.now()-v.time<3000){void send();return}
- a[1]++;a[3]=stage;v.time=Date.now();save(v);void send()
- }catch{}
+ if(!s||now-s.at>=ttl||now<s.at||now-s.born>=23*hour){
+ s={born:now,h:Math.floor(now/hour),at:now,index:s?.index||0,q:s?.q||[],i:0,n:0,replay:false}
+ code=game==='i'?'firstI':'firstN'
+ }else if(!s.replay&&s.i+s.n>0){
+ s.replay=true;code=game==='i'?'replayI':'replayN'
+ }else code=game
+ active=true;round={talk:false,vote:false,born:s.born}
+ }else{
+ if(!s||!active||s.born!==round.born)return
+ if(stage===1||stage===2||stage===10){active=false;return}
+ if(action==='finish'){
+ active=false
+ const total=s.i+s.n,k=s[game]
+ code=game+(!total?'First':total===1?(k?'Double':'Mix'):k===0?'Other':k===1?'Again':'More')
+ s[game]++
+ }else if(action==='empty'){active=false;code='empty'}
+ else if(action==='skip')code='skip'
+ else if(stage===4&&!round.talk){round.talk=true;code='talk'}
+ else if(stage===5&&!round.vote){round.vote=true;code='vote'}
+ }
+ s.at=now
+ if(code){
+ s.q.push({index:++s.index,h:s.h,code,at:now})
+ if(s.q.length>512)s.q.shift()
+ }
+ save(s)
+ void flush()
 }
-const style=document.createElement('style')
-style.textContent=`
-#pg-choice,#pg-dialog,#pg-dialog button{font:500 14px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;box-sizing:border-box}
-#pg-choice{display:block;margin:6px auto 0;padding:9px 12px;min-height:40px;width:auto;background:transparent;border:0;box-shadow:none;color:#c6bfd6;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:13px}
-#pg-dialog{position:fixed;inset:0;width:min(92vw,380px);max-height:85dvh;overflow:auto;background:#252039;border:1px solid #52476a;border-radius:22px;padding:22px;color:#faf8ff;margin:auto;text-align:left;z-index:10000}
-#pg-dialog::backdrop{background:#0b081ad9}
-#pg-dialog strong{font-size:20px;font-weight:750}#pg-dialog p{font:inherit;color:#e2ddef;margin:13px 0}
-#pg-dialog button{width:100%;display:block;padding:13px 8px;margin:8px 0 0;background:#413855;border-radius:15px;color:#fff;border:0;min-height:46px;cursor:pointer;font-weight:700}
-#pg-dialog button:first-of-type{background:#d3fa70;color:#171329}`
-document.head.append(style)
-const dialog=document.createElement('dialog'),choice=document.createElement('button')
-dialog.id='pg-dialog';dialog.setAttribute('aria-labelledby','pg-title')
-choice.id='pg-choice';choice.type='button'
-document.body.append(dialog)
-function paint(){
- choice.textContent=probe?'Холболт шалгах':enabled?'Статистик · Асаалттай':'Статистик хуваалцах уу?'
+window.pgStep=(stage,action)=>{try{count(stage,action)}catch{}}
+const note=document.createElement(check?'button':'small')
+note.id='pg-info'
+note.style.cssText='display:block;margin:6px auto 0;padding:5px 8px;text-align:center;font:12px/1.4 system-ui,sans-serif;color:#c6bfd6;max-width:100%;background:none;border:none'
+note.textContent='Үеийн тоо, явцыг нэгтгэнэ. Нэр, хариулт илгээхгүй.'
+if(check){
+ note.textContent='Холболт шалгах'
+ note.onclick=async()=>{
+ note.disabled=true
+ try{
+ const t=await ticket()
+ if(await request('/check',[t,Math.floor(Number(t.split('.')[0])/3600),'firstI'])!=='ok')throw Error()
+ note.textContent='Холболт хэвийн. Тайланд нэмээгүй.'
+ }catch{note.textContent='Холболт амжилтгүй.'}
+ finally{note.disabled=false}
+ }
 }
 function mount(){
- const target=game===1?document.querySelector('#app .by'):game===2?document.querySelector('#root #start, #root .pg-other'):document.querySelector('footer')
- if(!target||choice.isConnected)return
- if(game===2)document.getElementById('root').append(choice)
- else target.after(choice)
- paint()
+ if(note.isConnected)return
+ const target=game==='i'?document.querySelector('#app .by'):game==='n'?document.querySelector('#root #start,#root .pg-other'):document.querySelector('footer')
+ if(!target)return
+ if(game==='n')document.getElementById('root').append(note)
+ else target.after(note)
 }
-choice.onclick=()=>{
- if(!probe){enabled=!!read();paint()}
- dialog.innerHTML='<strong id="pg-title">Тоглолтын статистик</strong><p>Аль тоглоомыг сонгож, хэдэн үе эхлүүлж, дуусгасан, хэд алгассан, хаана зогссоныг түр дугаар, цагийн хамт Party Games рүү илгээнэ. Нэр, үг, хариулт явуулахгүй.</p><p>Зөвхөн энэ табд, 30 минут завсарлах хүртэл үйлчилнэ. Сүүлийн 30 хоногийн дүнг эзэмшигч харна. Эндээс хүссэн үедээ зогсоож болно. Тоглоход заавал зөвшөөрөх шаардлагагүй.</p><p role="status"></p><button type="button"></button><button type="button"></button>'
- const [yes,no]=dialog.querySelectorAll('button'),status=dialog.querySelector('[role=status]')
- status.textContent=notice
- yes.textContent=probe?'Турших':enabled?'Илгээхээ болих':'Зөвшөөрөх'
- no.textContent=enabled||probe?'Хаах':'Үгүй, баярлалаа'
- no.onclick=()=>dialog.close()
- yes.onclick=async()=>{
- if(probe){
- yes.disabled=true
- try{const t=await(await request('/ticket')).text()
- if(!validTicket(t)||await(await request('/check',JSON.stringify([t,1,0,0,0,0,0,0,0,0]))).text()!=='ok')throw Error()
- status.textContent='Холболт хэвийн. Тайланд нэмээгүй.'}catch{status.textContent='Холболт амжилтгүй.'}finally{yes.disabled=false}
- return}
- try{
- if(enabled){sessionStorage.removeItem(key);enabled=false;started=false;notice=''}
- else{
- const now=Date.now()
- save({born:now,time:now,sent:0,a:['',0,game,current,0,0,0,0,0,0]})
- enabled=true;track(current)
- }
- paint();dialog.close()
- }catch{status.textContent='Энэ хөтөч түр хадгалахыг зөвшөөрөхгүй байна. Статистик унтраалттай.'}
- }
- dialog.showModal()
-}
-window.pgStep=track
 new MutationObserver(mount).observe(document.querySelector('#app,#root')||document.body,{childList:true,subtree:true})
-enabled=!probe&&!!read()
-mount();track(game)
-addEventListener('pageshow',e=>{if(e.persisted){enabled=!probe&&!!read();paint();track(current)}})
-addEventListener('online',send)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&enabled&&!read()){enabled=false;paint()}else void send()})
+mount()
+{
+ try{sessionStorage.removeItem('pg-insights-1')}catch{}
+ addEventListener('online',flush)
+ addEventListener('pageshow',flush)
+ document.addEventListener('visibilitychange',flush)
+ void flush()
+}
 })()
 
